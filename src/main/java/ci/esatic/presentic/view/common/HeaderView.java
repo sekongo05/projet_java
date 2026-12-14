@@ -33,9 +33,12 @@ public class HeaderView extends HBox {
 
         if (logoStream != null) {
             ImageView logoView = new ImageView(new Image(logoStream));
-            logoView.setFitHeight(38);
+            logoView.setFitHeight(32);
             logoView.setPreserveRatio(true);
-            getChildren().add(logoView);
+            HBox logoPill = new HBox(logoView);
+            logoPill.setAlignment(Pos.CENTER);
+            logoPill.setStyle("-fx-background-color: #FFFFFF; -fx-background-radius: 6; -fx-padding: 4 8 4 8;");
+            getChildren().add(logoPill);
         } else {
             Label badge = new Label(appConfig.getEcoleSigle());
             badge.setStyle(
