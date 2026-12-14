@@ -36,6 +36,12 @@ Projet Final UML et Java (Licence 3 DASI — 2026–2027).
 - `app.ecole.nom` (`APP_ECOLE_NOM`) : `ESATIC — École Supérieure Africaine des TIC`
 - `app.ecole.logo` (`APP_ECOLE_LOGO`) : `/images/logo.png`
 
-## Documentation & Contribution
-- Diagrammes UML : `docs/uml/` (`.drawio`, `.puml` + `.png`) — classeur complet : `docs/uml/presentic-uml.drawio`
-- Guide de répartition Lead / Collaborateur et workflow Git : voir `CONTRIBUTING.md`
+## Documentation & Livrables du Projet
+| Livrable | Emplacement |
+| :--- | :--- |
+| **Rapport de conception** *(UML, choix technologiques, répartition)* | `docs/rapport-presentic.pdf` |
+| **Support de présentation (Soutenance 16:9)** | `docs/presentation-presentic.pdf` |
+| **Guide succinct d'installation & d'utilisation** | `docs/guide-installation-utilisation.pdf` |
+| **Exemples de fiches de présence exportées** *(PDF & Excel)* | `docs/exemples/exemple-fiche-presence.pdf`, `docs/exemples/exemple-fiche-presence.xlsx` |
+| **Diagrammes UML** *(draw.io + PlantUML + PNG)* | `docs/uml/` (classeur complet : `docs/uml/presentic-uml.drawio`) |
+| **Guide de contribution & répartition Git** | `CONTRIBUTING.md` |
