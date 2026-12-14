@@ -1,0 +1,149 @@
+@startuml
+title PrésenTIC — Diagramme de classes
+
+top to bottom direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam nodesep 60
+skinparam ranksep 55
+skinparam class {
+    BackgroundColor #FDF6EC
+    BorderColor #C98A4B
+    ArrowColor #444444
+}
+skinparam note {
+    BackgroundColor #FFFDF5
+    BorderColor #C98A4B
+}
+
+enum Role {
+    ADMINISTRATEUR
+    ENSEIGNANT
+}
+
+enum StatutPresence {
+    PRESENT
+    ABSENT
+}
+
+abstract class Utilisateur {
+    - id : Integer
+    - nom : String
+    - prenom : String
+    - login : String
+    - motDePasseHash : String
+    - role : Role
+    - isDeleted : boolean
+    + getNomComplet() : String
+}
+
+class Administrateur {
+}
+
+class Enseignant {
+    - email : String
+    - telephone : String
+}
+
+class Classe {
+    - id : Integer
+    - code : String
+    - libelle : String
+    - anneeAcademique : String
+    - isDeleted : boolean
+}
+
+class Etudiant {
+    - id : Integer
+    - matricule : String
+    - nom : String
+    - prenom : String
+    - isDeleted : boolean
+    + getNomComplet() : String
+}
+
+class Matiere {
+    - id : Integer
+    - code : String
+    - libelle : String
+    - isDeleted : boolean
+}
+
+class Affectation {
+    - id : Integer
+    - isDeleted : boolean
+}
+
+class FicheAppel {
+    - id : Integer
+    - dateHeure : LocalDateTime
+    - enseignantNomComplet : String
+    - classeLibelle : String
+    - matiereLibelle : String
+    - isDeleted : boolean
+    + getNombrePresents() : int
+    + getNombreAbsents() : int
+}
+
+class LignePresence {
+    - id : Integer
+    - matricule : String
+    - nom : String
+    - prenom : String
+    - statut : StatutPresence
+    - isDeleted : boolean
+}
+
+interface ExportateurFiche {
+    + exporter(fiche : FicheAppel, fichier : File) : void
+}
+
+class ExportateurPDF {
+    + exporter(fiche : FicheAppel, fichier : File) : void
+}
+
+class ExportateurExcel {
+    + exporter(fiche : FicheAppel, fichier : File) : void
+}
+
+' Héritage et rôle
+Utilisateur -left-> Role : possède
+Utilisateur <|-- Administrateur
+Utilisateur <|-- Enseignant
+
+' Relations Classe / Etudiant
+Classe "1" o-- "0..*" Etudiant : contient >
+
+' Relations Affectation
+Enseignant "1" -- "0..*" Affectation : assure >
+Affectation "0..*" -- "1" Classe : concerne >
+Affectation "0..*" -- "1" Matiere : porte sur >
+
+' Relations FicheAppel / LignePresence
+Enseignant "1" -- "0..*" FicheAppel : réalise >
+FicheAppel "0..*" --> "0..1" Classe : classe d'origine >
+FicheAppel "0..*" --> "0..1" Matiere : matière d'origine >
+FicheAppel "1" *-- "1..*" LignePresence : contient >
+LignePresence --> StatutPresence : statut
+
+' Stratégie d'export
+ExportateurFiche <|.. ExportateurPDF
+ExportateurFiche <|.. ExportateurExcel
+ExportateurFiche ..> FicheAppel : <<use>>
+
+note top of Affectation
+    {unique (classe, matière) WHERE is_deleted = FALSE}
+    Pour une classe donnée, une matière est
+    attribuée à un seul enseignant actif.
+end note
+
+note right of FicheAppel
+    Snapshot figé à l'enregistrement :
+    les libellés (enseignantNomComplet,
+    classeLibelle, matiereLibelle) et les
+    données de LignePresence restent intacts
+    même si la classe ou les étudiants sont
+    modifiés ou soft-deleted (isDeleted = true).
+end note
+
+@enduml

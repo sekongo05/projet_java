@@ -1,0 +1,68 @@
+@startuml
+title PrésenTIC — Séquence : Réalisation d'un appel (2/2) — Validation et enregistrement
+
+autonumber
+skinparam shadowing false
+skinparam sequence {
+    ParticipantBackgroundColor #FDF6EC
+    ParticipantBorderColor #C98A4B
+    LifeLineBorderColor #888888
+    ArrowColor #444444
+}
+
+actor "Enseignant" as Ens
+boundary "AppelView\n(JavaFX pur)" as View
+control "AppelController\n(Java pur)" as Ctrl
+participant "AppelService" as Service
+participant "EtudiantRepository" as EtuRepo
+participant "FicheAppelRepository" as FicheRepo
+participant "LignePresenceRepository" as LigneRepo
+database "PostgreSQL" as DB
+
+== Réalisation et validation de l'appel ==
+
+loop pour chaque étudiant présent
+    Ens -> View : cocher l'étudiant
+end
+
+Ens -> View : cliquer sur « Valider l'appel »
+View -> Ctrl : validerAppel(idAffectation, idsPresents)
+Ctrl -> Service : enregistrerAppel(idAffectation, idsPresents, enseignantConnecte)
+
+Service -> Service : verifierAcces(idAffectation, enseignantConnecte)
+Service -> EtuRepo : trouverParClasse(idClasse)
+EtuRepo --> Service : liste des étudiants actifs de la classe
+
+Service -> Service : fiche = new FicheAppel(LocalDateTime.now(),\ncopie nom enseignant, libellé classe, libellé matière)
+
+loop pour chaque étudiant de la classe
+    Service -> Service : fiche.ajouterLigne(copie matricule, nom, prénom,\nstatut = PRESENT si coché sinon ABSENT)
+end
+
+Service -> FicheRepo : enregistrer(fiche)
+FicheRepo -> DB : BEGIN (setAutoCommit false) ;\nINSERT INTO fiche_appel ... RETURNING id
+FicheRepo -> LigneRepo : enregistrerLignes(connection, idFiche, lignes)
+LigneRepo -> DB : INSERT INTO ligne_presence ... (batch)
+FicheRepo -> DB : COMMIT
+
+alt enregistrement réussi
+    DB --> FicheRepo : OK
+    FicheRepo --> Service : fiche enregistrée
+    Service --> Ctrl : FicheAppelDto
+    Ctrl --> View : FicheAppelDto
+    View --> Ens : confirmation et fiche de présence\n(avec possibilité d'exporter en PDF / Excel)
+else erreur d'enregistrement
+    DB --> FicheRepo : erreur (ROLLBACK)
+    FicheRepo --> Service : PersistanceException
+    Service --> Ctrl : échec
+    Ctrl --> View : exception
+    View --> Ens : afficher "L'appel n'a pas pu être enregistré"
+end
+
+note over Service, LigneRepo
+    La fiche conserve une copie figée des données au moment
+    de l'appel : elle reste inchangée même si la classe ou
+    les étudiants sont modifiés ou soft-deleted ensuite.
+end note
+
+@enduml

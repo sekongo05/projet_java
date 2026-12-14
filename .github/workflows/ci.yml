@@ -1,0 +1,57 @@
+name: CI — PrésenTIC (Build, Checkstyle & Tests)
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - "feat/**"
+      - "fix/**"
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  verify:
+    name: Build Java 21 & Vérification Qualité
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: presentic_test
+          POSTGRES_USER: presentic_user
+          POSTGRES_PASSWORD: presentic_pass
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Récupération du code
+        uses: actions/checkout@v4
+
+      - name: Configuration Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: "temurin"
+          cache: "maven"
+
+      - name: Compilation (main + test)
+        run: mvn -B test-compile
+
+      - name: Contrôle qualité (Checkstyle)
+        run: mvn -B checkstyle:check
+
+      - name: Tests unitaires & intégration (PostgreSQL 16)
+        env:
+          DB_URL: jdbc:postgresql://localhost:5432/presentic_test
+          DB_USER: presentic_user
+          DB_PASSWORD: presentic_pass
+        run: mvn -B test

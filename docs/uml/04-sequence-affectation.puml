@@ -1,0 +1,67 @@
+@startuml
+title PrésenTIC — Séquence : Affectation d'un enseignant à une matière dans une classe
+
+autonumber
+skinparam shadowing false
+skinparam sequence {
+    ParticipantBackgroundColor #FDF6EC
+    ParticipantBorderColor #C98A4B
+    LifeLineBorderColor #888888
+    ArrowColor #444444
+}
+
+actor "Administrateur" as Admin
+boundary "AffectationView\n(JavaFX pur)" as View
+control "AffectationController\n(Java pur)" as Ctrl
+participant "AffectationService" as Service
+participant "ClasseRepository\nMatiereRepository\nEnseignantRepository" as RefsRepo
+participant "AffectationRepository" as AffRepo
+database "PostgreSQL" as DB
+
+== Chargement des listes ==
+
+Admin -> View : ouvrir « Affectations »
+View -> Ctrl : chargerListes()
+Ctrl -> Service : listerClasses(), listerMatieres(), listerEnseignantsActifs()
+Service -> RefsRepo : trouverTous()
+RefsRepo -> DB : SELECT ... WHERE is_deleted = FALSE
+DB --> RefsRepo : enregistrements actifs
+RefsRepo --> Service : listes
+Service --> Ctrl : DTOs
+Ctrl --> View : DTOs
+View --> Admin : afficher les listes déroulantes et les affectations existantes
+
+== Création de l'affectation ==
+
+Admin -> View : choisir la classe, la matière et l'enseignant
+Admin -> View : cliquer sur « Affecter »
+View -> Ctrl : affecter(idClasse, idMatiere, idEnseignant)
+Ctrl -> Service : affecterEnseignant(idClasse, idMatiere, idEnseignant)
+
+Service -> AffRepo : existePour(idClasse, idMatiere)
+AffRepo -> DB : SELECT COUNT(*) FROM affectation\nWHERE id_classe = ? AND id_matiere = ? AND is_deleted = FALSE
+DB --> AffRepo : nombre
+AffRepo --> Service : true ou false
+
+alt la matière a déjà un enseignant dans cette classe
+    Service --> Ctrl : AffectationExistanteException
+    Ctrl --> View : exception
+    View --> Admin : afficher "Cette matière a déjà un enseignant dans cette classe"
+else affectation possible
+    Service -> Service : affectation = new Affectation(classe, matiere, enseignant)
+    Service -> AffRepo : enregistrer(affectation)
+    AffRepo -> DB : INSERT INTO affectation (id_classe, id_matiere, id_enseignant)\nVALUES (?, ?, ?) RETURNING id
+    DB --> AffRepo : OK (id généré)
+    AffRepo --> Service : affectation enregistrée
+    Service --> Ctrl : AffectationDto
+    Ctrl --> View : AffectationDto
+    View --> Admin : afficher la confirmation et la liste mise à jour
+end
+
+note over Service, DB
+    La contrainte d'unicité (id_classe, id_matiere) est vérifiée
+    dans le service et garantie par un index unique partiel PostgreSQL
+    (WHERE is_deleted = FALSE).
+end note
+
+@enduml

@@ -1,0 +1,59 @@
+@startuml
+title PrésenTIC — Séquence : Authentification d'un utilisateur
+
+autonumber
+skinparam shadowing false
+skinparam sequence {
+    ParticipantBackgroundColor #FDF6EC
+    ParticipantBorderColor #C98A4B
+    LifeLineBorderColor #888888
+    ArrowColor #444444
+}
+
+actor "Utilisateur\n(administrateur ou enseignant)" as User
+boundary "LoginView\n(JavaFX pur)" as View
+control "LoginController\n(Java pur)" as Ctrl
+participant "AuthService" as Service
+participant "PasswordHasher\n(BCrypt)" as Hasher
+participant "UtilisateurRepository" as Repo
+database "PostgreSQL" as DB
+
+User -> View : saisir le login et le mot de passe
+User -> View : cliquer sur « Se connecter »
+View -> Ctrl : connecter(login, motDePasse)
+Ctrl -> Service : authentifier(login, motDePasse)
+
+Service -> Repo : trouverParLogin(login)
+Repo -> DB : SELECT * FROM utilisateur\nWHERE login = ? AND is_deleted = FALSE
+DB --> Repo : enregistrement ou aucun résultat
+Repo --> Service : Optional<Utilisateur>
+
+opt utilisateur présent et non supprimé (isDeleted == false)
+    Service -> Hasher : verifier(motDePasse, utilisateur.getMotDePasseHash())
+    Hasher --> Service : valide (true / false)
+end
+
+alt authentification réussie
+    Service --> Ctrl : UtilisateurDto
+    Ctrl -> Ctrl : ouvrirSession(utilisateurDto)
+    Ctrl --> View : UtilisateurDto
+    alt rôle == ADMINISTRATEUR
+        View -> View : afficher AdminDashboardView
+        View --> User : afficher le tableau de bord administrateur
+    else rôle == ENSEIGNANT
+        View -> View : afficher EnseignantDashboardView
+        View --> User : afficher le tableau de bord enseignant
+    end
+else échec (login inconnu, compte soft-deleted ou mot de passe incorrect)
+    Service --> Ctrl : MetierException
+    Ctrl --> View : erreur
+    View --> User : afficher "Identifiant ou mot de passe incorrect"
+end
+
+note over View, Service
+    Le message d'erreur est identique pour un login inconnu,
+    un compte soft-deleted (is_deleted = TRUE) ou un mauvais
+    mot de passe, afin de ne pas révéler quels comptes existent.
+end note
+
+@enduml

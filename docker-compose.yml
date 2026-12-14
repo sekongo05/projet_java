@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: presentic-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: presentic_db
+      POSTGRES_USER: presentic_user
+      POSTGRES_PASSWORD: presentic_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_presentic_data:/var/lib/postgresql/data
+      - ./src/main/resources/db/init-test-db.sql:/docker-entrypoint-initdb.d/01-init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U presentic_user -d presentic_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pg_presentic_data:

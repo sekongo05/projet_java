@@ -1,0 +1,53 @@
+/* Feuille de style complémentaire à AtlantaFX (PrimerLight) */
+
+.app-header {
+    -fx-background-color: #1B365D;
+    -fx-padding: 12 20 12 20;
+}
+
+.app-header .school-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.login-container {
+    -fx-padding: 36;
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 18, 0, 0, 4);
+}
+
+.school-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1B365D;
+}
+
+.sidebar {
+    -fx-background-color: #F4F6F9;
+    -fx-padding: 16;
+    -fx-border-color: #DCE3EC;
+    -fx-border-width: 0 1 0 0;
+}
+
+.error-label {
+    -fx-text-fill: #C62828;
+    -fx-font-size: 13px;
+}
+
+.badge-present {
+    -fx-background-color: #E8F5E9;
+    -fx-text-fill: #2E7D32;
+    -fx-padding: 3 8 3 8;
+    -fx-background-radius: 6;
+    -fx-font-weight: bold;
+}
+
+.badge-absent {
+    -fx-background-color: #FFEBEE;
+    -fx-text-fill: #C62828;
+    -fx-padding: 3 8 3 8;
+    -fx-background-radius: 6;
+    -fx-font-weight: bold;
+}

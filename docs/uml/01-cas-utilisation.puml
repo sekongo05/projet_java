@@ -1,0 +1,86 @@
+@startuml
+title PrésenTIC — Diagramme de cas d'utilisation
+
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam usecase {
+    BackgroundColor #FDF6EC
+    BorderColor #C98A4B
+    ArrowColor #444444
+}
+skinparam note {
+    BackgroundColor #FFFDF5
+    BorderColor #C98A4B
+}
+
+actor "Enseignant" as Ens
+actor "Administrateur" as Admin
+
+rectangle "PrésenTIC — Application de gestion des présences" {
+    usecase "S'authentifier" as UC_Auth
+    usecase "Se déconnecter" as UC_Logout
+
+    ' --- Espace Enseignant ---
+    usecase "Consulter mes classes\net mes matières" as UC_MesClasses
+    usecase "Effectuer un appel" as UC_Appel
+    usecase "Sélectionner une classe\net une matière" as UC_SelCM
+    usecase "Valider et enregistrer\nla fiche de présence" as UC_Valider
+    usecase "Consulter l'historique\nde mes appels" as UC_Hist
+    usecase "Visualiser une\nfiche de présence" as UC_Visu
+    usecase "Exporter une fiche" as UC_Export
+    usecase "Exporter en PDF" as UC_PDF
+    usecase "Exporter en Excel" as UC_Excel
+
+    ' --- Espace Administrateur ---
+    usecase "Gérer les classes" as UC_Classes
+    usecase "Gérer les matières" as UC_Matieres
+    usecase "Gérer les enseignants" as UC_Ens
+    usecase "Gérer les étudiants" as UC_Etudiants
+    usecase "Affecter un étudiant\nà une classe" as UC_AffEtu
+    usecase "Affecter un enseignant à une\nmatière dans une classe" as UC_AffEns
+
+    ' Relations internes (Enseignant)
+    UC_Appel ..> UC_SelCM : <<include>>
+    UC_Appel ..> UC_Valider : <<include>>
+    UC_Hist <.. UC_Visu : <<extend>>
+    UC_Visu <.. UC_Export : <<extend>>
+    UC_Export <|-- UC_PDF
+    UC_Export <|-- UC_Excel
+
+    note right of UC_Valider
+        Les étudiants non cochés
+        sont considérés absents.
+    end note
+
+    note right of UC_AffEns
+        Cette action définit aussi les
+        matières enseignées dans la classe.
+    end note
+
+    note bottom of UC_Auth
+        Tous les cas d'utilisation métier
+        requièrent une authentification préalable
+        (<<include>> implicite pour la lisibilité).
+    end note
+}
+
+' Associations Enseignant
+Ens --> UC_Auth
+Ens --> UC_Logout
+Ens --> UC_MesClasses
+Ens --> UC_Appel
+Ens --> UC_Hist
+
+' Associations Administrateur
+Admin --> UC_Auth
+Admin --> UC_Logout
+Admin --> UC_Classes
+Admin --> UC_Matieres
+Admin --> UC_Ens
+Admin --> UC_Etudiants
+Admin --> UC_AffEtu
+Admin --> UC_AffEns
+
+@enduml

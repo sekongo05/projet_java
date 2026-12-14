@@ -1,0 +1,53 @@
+@startuml
+title PrésenTIC — Séquence : Réalisation d'un appel (1/2) — Choix classe et matière
+
+autonumber
+skinparam shadowing false
+skinparam sequence {
+    ParticipantBackgroundColor #FDF6EC
+    ParticipantBorderColor #C98A4B
+    LifeLineBorderColor #888888
+    ArrowColor #444444
+}
+
+actor "Enseignant" as Ens
+boundary "AppelView\n(JavaFX pur)" as View
+control "AppelController\n(Java pur)" as Ctrl
+participant "AppelService" as Service
+participant "AffectationRepository" as AffRepo
+participant "EtudiantRepository" as EtuRepo
+database "PostgreSQL" as DB
+
+== Choix de la classe et de la matière ==
+
+Ens -> View : ouvrir « Faire l'appel »
+View -> Ctrl : listerMesAffectations()
+Ctrl -> Service : listerAffectations(enseignantConnecte)
+Service -> AffRepo : trouverParEnseignant(idEnseignant)
+AffRepo -> DB : SELECT ... FROM affectation\nWHERE id_enseignant = ? AND is_deleted = FALSE
+DB --> AffRepo : enregistrements
+AffRepo --> Service : liste d'affectations
+Service --> Ctrl : List<AffectationDto>
+Ctrl --> View : List<AffectationDto>
+View --> Ens : afficher mes classes et mes matières
+
+Ens -> View : sélectionner une classe et une matière
+View -> Ctrl : listerEtudiants(idAffectation)
+Ctrl -> Service : listerEtudiants(idAffectation, enseignantConnecte)
+Service -> Service : verifierAcces(idAffectation, enseignantConnecte)
+
+alt l'affectation n'est pas attribuée à cet enseignant
+    Service --> Ctrl : AccesRefuseException
+    Ctrl --> View : exception
+    View --> Ens : afficher "Accès non autorisé"
+else accès autorisé
+    Service -> EtuRepo : trouverParClasse(idClasse)
+    EtuRepo -> DB : SELECT ... FROM etudiant\nWHERE id_classe = ? AND is_deleted = FALSE
+    DB --> EtuRepo : enregistrements
+    EtuRepo --> Service : liste des étudiants
+    Service --> Ctrl : List<LigneAppelDto>
+    Ctrl --> View : List<LigneAppelDto>
+    View --> Ens : afficher la liste (cases non cochées = absents par défaut)
+end
+
+@enduml
