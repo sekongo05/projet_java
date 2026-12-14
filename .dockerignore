@@ -1,0 +1,12 @@
+.git/
+target/
+docs/
+exports/*.pdf
+exports/*.xlsx
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+*.log
+.DS_Store

@@ -21,19 +21,34 @@ PostgreSQL 16 (soft delete is_deleted sur toutes les tables)
 - Toute requête de lecture active filtre : `WHERE is_deleted = FALSE`.
 - Les contraintes d'unicité sont gérées en base par des **index uniques partiels** (`WHERE is_deleted = FALSE`).
 
-## 3. Répartition des fichiers (zéro conflit Git)
+## 3. Répartition des dossiers (architecture modulaire, zéro conflit Git)
 
-| Zone | Responsable | Fichiers / Packages |
+Chaque entité métier dispose de son propre dossier contenant ses sous-dossiers `entity/`, `dto/`, `transformer/`, `repository/`, `service/` et `controller/`.
+
+| Zone | Responsable | Dossiers / Packages |
 | :--- | :--- | :--- |
-| **Socle & CI** | Lead | `pom.xml`, `docker-compose.yml`, `.github/`, `config/`, `enums/`, `entity/`, `dto/`, `transformer/`, `exception/`, `util/`, `view/common/`, `view/auth/`, `UtilisateurRepository`, `AuthService`, `LoginController` |
-| **Espace Administrateur** | Lead (`feat/admin`) | `Classe*`, `Matiere*`, `Enseignant*`, `Etudiant*`, `Affectation*`, `view/admin/`, `AffectationServiceTest` |
-| **Espace Enseignant & Exports** | Collaborateur (`feat/enseignant-export`) | `FicheAppelRepository`, `LignePresenceRepository`, `AppelService`, `ExportService`, `ExportateurPDF`, `ExportateurExcel`, `AppelController`, `HistoriqueController`, `view/enseignant/`, `AppelServiceTest`, `ExportServiceTest` |
+| **Socle & CI** | Lead | `pom.xml`, `Dockerfile`, `docker-compose.yml`, `.github/`, `config/`, `enums/`, `exception/`, `util/`, `view/common/`, `view/auth/`, `auth/` |
+| **Espace Administrateur** | Lead (`feat/admin`) | `classe/`, `matiere/`, `enseignant/`, `etudiant/`, `affectation/`, `view/admin/`, `AuthServiceTest`, `AffectationServiceTest` |
+| **Espace Enseignant & Exports** | Collaborateur (`feat/enseignant-export`) | `appel/` (`entity/`, `dto/`, `transformer/`, `repository/`, `service/`, `controller/`), `export/` (`ExportateurPDF`, `ExportateurExcel`, `ExportService`), `view/enseignant/`, `AppelServiceTest`, `ExportServiceTest` |
 
-## 4. Workflow Git & Pipeline CI
+## 4. Configuration obligatoire d'Eclipse IDE
+
+1. Importer le projet via **File → Import... → Maven → Existing Maven Projects**.
+2. Configurer les **4 réglages obligatoires** (pour éviter les blocages Checkstyle sur GitHub Actions) :
+   - **UTF-8** : *General → Workspace → Text file encoding* → `UTF-8`.
+   - **Zéro tabulation** : *Java → Code Style → Formatter* → nouveau profil avec *Tab policy* = **`Spaces only`** (taille `4`).
+   - **Éditeur texte** : *General → Editors → Text Editors* → cocher **`Insert spaces for tabs`**.
+   - **Zéro `import *`** : *Java → Code Style → Organize Imports* → mettre *Number of imports needed for `.*`* à **`99`** (et static = **`99`**).
+3. Lancer l'application dans Eclipse : clic droit sur `Launcher.java` (jamais `MainApp.java`) → **Run As → Java Application**.
+4. Voir ses fichiers à coder : **Window → Show View → Tasks** (`TODO [LEAD]` ou `TODO [COLLABORATEUR]`).
+
+## 5. Workflow Git, Docker & Pipeline CI
 1. Ne jamais pousser directement sur `main`.
 2. Créer sa branche dédiée (`feat/admin` ou `feat/enseignant-export`).
-3. Avant chaque push, vérifier en local :
+3. Avant chaque push, vérifier en local (via Docker ou Maven) :
    ```bash
-   mvn -B test-compile checkstyle:check test
+   docker compose up -d postgres
+   docker compose --profile test run --rm verify
    ```
+   *(Ou en local : `DB_URL=jdbc:postgresql://localhost:5432/presentic_test DB_USER=presentic_user DB_PASSWORD=presentic_pass mvn -B test-compile checkstyle:check test`.)*
 4. Ouvrir une **Pull Request** vers `main` : le pipeline GitHub Actions (`.github/workflows/ci.yml`) lance automatiquement la compilation Java 21, Checkstyle et les tests JUnit 5 sur PostgreSQL 16 (`presentic_test`).

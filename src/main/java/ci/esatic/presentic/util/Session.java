@@ -1,6 +1,6 @@
 package ci.esatic.presentic.util;
 
-import ci.esatic.presentic.dto.UtilisateurDto;
+import ci.esatic.presentic.auth.dto.UtilisateurDto;
 
 /**
  * Session applicative conservant l'utilisateur actuellement authentifié.

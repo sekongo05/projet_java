@@ -1,0 +1,335 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron" modified="2026-12-14T17:26:00.000Z" agent="draw.io" version="24.7.17" type="device">
+  <diagram id="seq-appel-2" name="6. Séq. Appel (2/2)">
+    <mxGraphModel dx="1780" dy="1220" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1780" pageHeight="1220" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="v_2" value="&lt;b&gt;PrésenTIC — Séquence : Réalisation d'un appel (2/2) — Validation et enregistrement&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="40" y="18" width="1700" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="v_3" value="" style="shape=umlActor;html=1;fillColor=#FDF6EC;strokeColor=#C98A4B;labelPosition=center;" vertex="1" parent="1">
+          <mxGeometry x="77" y="71" width="36" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="v_4" value="Enseignant" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="22.5" y="125" width="145" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="e_5" value="" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#888888;strokeWidth=1.4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="95" y="161" as="sourcePoint" />
+            <mxPoint x="95" y="1170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_6" value="&lt;i&gt;&amp;laquo;boundary&amp;raquo;&lt;/i&gt;&lt;br&gt;&lt;b&gt;AppelView&lt;/b&gt;&lt;br&gt;(JavaFX pur)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6EC;strokeColor=#C98A4B;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="230.0" y="75" width="160" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e_7" value="" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#888888;strokeWidth=1.4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="139" as="sourcePoint" />
+            <mxPoint x="310" y="1170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_8" value="&lt;i&gt;&amp;laquo;control&amp;raquo;&lt;/i&gt;&lt;br&gt;&lt;b&gt;AppelController&lt;/b&gt;&lt;br&gt;(Java pur)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6EC;strokeColor=#C98A4B;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="447.5" y="75" width="165" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e_9" value="" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#888888;strokeWidth=1.4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="139" as="sourcePoint" />
+            <mxPoint x="530" y="1170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_10" value="&lt;b&gt;AppelService&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6EC;strokeColor=#C98A4B;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="672.5" y="75" width="165" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e_11" value="" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#888888;strokeWidth=1.4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="755" y="139" as="sourcePoint" />
+            <mxPoint x="755" y="1170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_12" value="&lt;b&gt;EtudiantRepository&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6EC;strokeColor=#C98A4B;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="917.5" y="75" width="175" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e_13" value="" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#888888;strokeWidth=1.4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1005" y="139" as="sourcePoint" />
+            <mxPoint x="1005" y="1170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_14" value="&lt;b&gt;FicheAppelRepository&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6EC;strokeColor=#C98A4B;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="1145.0" y="75" width="180" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e_15" value="" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#888888;strokeWidth=1.4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1235" y="139" as="sourcePoint" />
+            <mxPoint x="1235" y="1170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_16" value="&lt;b&gt;LignePresenceRepository&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6EC;strokeColor=#C98A4B;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="1372.5" y="75" width="185" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e_17" value="" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#888888;strokeWidth=1.4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1465" y="139" as="sourcePoint" />
+            <mxPoint x="1465" y="1170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_18" value="PostgreSQL" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=11;fillColor=#FDF6EC;strokeColor=#C98A4B;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="1617" y="75" width="116" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_19" value="" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#888888;strokeWidth=1.4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1675" y="141" as="sourcePoint" />
+            <mxPoint x="1675" y="1170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_20" value="" style="endArrow=none;html=1;strokeColor=#C98A4B;strokeWidth=1.2;dashed=1;dashPattern=4 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="35" y="180" as="sourcePoint" />
+            <mxPoint x="1735" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_21" value="&lt;b&gt;Réalisation et validation de l'appel&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7E6CE;strokeColor=#C98A4B;fontFamily=Helvetica;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="740.0" y="167" width="290" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="v_22" value="&lt;b&gt;loop&lt;/b&gt;" style="shape=umlFrame;whiteSpace=wrap;html=1;width=62;height=24;boundedLbl=1;verticalAlign=middle;align=center;fillColor=#F3DFC1;strokeColor=#C98A4B;strokeWidth=1.4;swimlaneFillColor=none;fontFamily=Helvetica;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="37" y="202" width="331" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="v_23" value="&lt;b&gt;[pour chaque étudiant présent]&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="105" y="204" width="255" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="v_24" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6EC;strokeColor=#C98A4B;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="304" y="238" width="12" height="847" as="geometry" />
+        </mxCell>
+        <mxCell id="e_25" value="&lt;b&gt;1.&lt;/b&gt; cocher l'étudiant" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#444444;strokeWidth=1.3;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="101" y="254" as="sourcePoint" />
+            <mxPoint x="304" y="254" as="targetPoint" />
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_26" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6EC;strokeColor=#C98A4B;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="524" y="322" width="12" height="733" as="geometry" />
+        </mxCell>
+        <mxCell id="v_27" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6EC;strokeColor=#C98A4B;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="749" y="356" width="12" height="669" as="geometry" />
+        </mxCell>
+        <mxCell id="v_28" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6EC;strokeColor=#C98A4B;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="999" y="428" width="12" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="v_29" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6EC;strokeColor=#C98A4B;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="1229" y="648" width="12" height="327" as="geometry" />
+        </mxCell>
+        <mxCell id="v_30" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6EC;strokeColor=#C98A4B;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="1459" y="726" width="12" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="v_31" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6EC;strokeColor=#C98A4B;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="1669" y="682" width="12" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="e_32" value="&lt;b&gt;2.&lt;/b&gt; cliquer sur « Valider l'appel »" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#444444;strokeWidth=1.3;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="101" y="292" as="sourcePoint" />
+            <mxPoint x="304" y="292" as="targetPoint" />
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_33" value="&lt;b&gt;3.&lt;/b&gt; validerAppel(idAffectation, idsPresents)" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#444444;strokeWidth=1.3;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="316" y="324" as="sourcePoint" />
+            <mxPoint x="524" y="324" as="targetPoint" />
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_34" value="&lt;b&gt;4.&lt;/b&gt; enregistrerAppel(idAffectation, idsPresents, enseignantConnecte)" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#444444;strokeWidth=1.3;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="536" y="358" as="sourcePoint" />
+            <mxPoint x="749" y="358" as="targetPoint" />
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_35" value="" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#444444;strokeWidth=1.3;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="761" y="390" as="sourcePoint" />
+            <mxPoint x="761" y="414" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="803" y="390" />
+              <mxPoint x="803" y="414" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_36" value="&lt;span style='background-color:#FFFFFF;padding:1px 3px;'&gt;&lt;b&gt;5.&lt;/b&gt; verifierAcces(idAffectation, enseignantConnecte)&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#222222;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="809" y="384" width="320" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="e_37" value="&lt;b&gt;6.&lt;/b&gt; trouverParClasse(idClasse)" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#444444;strokeWidth=1.3;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="761" y="432" as="sourcePoint" />
+            <mxPoint x="999" y="432" as="targetPoint" />
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_38" value="&lt;b&gt;7.&lt;/b&gt; liste des étudiants actifs de la classe" style="dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=8;html=1;strokeColor=#444444;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="999" y="462" as="sourcePoint" />
+            <mxPoint x="761" y="462" as="targetPoint" />
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_39" value="" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#444444;strokeWidth=1.3;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="761" y="495" as="sourcePoint" />
+            <mxPoint x="761" y="519" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="803" y="495" />
+              <mxPoint x="803" y="519" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_40" value="&lt;span style='background-color:#FFFFFF;padding:1px 3px;'&gt;&lt;b&gt;8.&lt;/b&gt; fiche = new FicheAppel(LocalDateTime.now(),&lt;br&gt;copie nom enseignant, libellé classe, libellé matière)&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#222222;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="809" y="489" width="320" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="v_41" value="&lt;b&gt;loop&lt;/b&gt;" style="shape=umlFrame;whiteSpace=wrap;html=1;width=62;height=24;boundedLbl=1;verticalAlign=middle;align=center;fillColor=#F3DFC1;strokeColor=#C98A4B;strokeWidth=1.4;swimlaneFillColor=none;fontFamily=Helvetica;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="700" y="552" width="360" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="v_42" value="&lt;b&gt;[pour chaque étudiant de la classe]&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="768" y="554" width="284" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="e_43" value="" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#444444;strokeWidth=1.3;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="761" y="584" as="sourcePoint" />
+            <mxPoint x="761" y="608" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="803" y="584" />
+              <mxPoint x="803" y="608" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_44" value="&lt;span style='background-color:#FFFFFF;padding:1px 3px;'&gt;&lt;b&gt;9.&lt;/b&gt; fiche.ajouterLigne(copie matricule, nom, prénom,&lt;br&gt;statut = PRESENT si coché sinon ABSENT)&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#222222;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="809" y="578" width="320" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="e_45" value="&lt;b&gt;10.&lt;/b&gt; enregistrer(fiche)" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#444444;strokeWidth=1.3;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="761" y="652" as="sourcePoint" />
+            <mxPoint x="1229" y="652" as="targetPoint" />
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_46" value="&lt;b&gt;11.&lt;/b&gt; BEGIN (setAutoCommit false) ;&lt;br&gt;INSERT INTO fiche_appel ... RETURNING id" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#444444;strokeWidth=1.3;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1241" y="692" as="sourcePoint" />
+            <mxPoint x="1669" y="692" as="targetPoint" />
+            <mxPoint x="0" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_47" value="&lt;b&gt;12.&lt;/b&gt; enregistrerLignes(connection, idFiche, lignes)" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#444444;strokeWidth=1.3;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1241" y="732" as="sourcePoint" />
+            <mxPoint x="1459" y="732" as="targetPoint" />
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_48" value="&lt;b&gt;13.&lt;/b&gt; INSERT INTO ligne_presence ... (batch)" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#444444;strokeWidth=1.3;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1471" y="762" as="sourcePoint" />
+            <mxPoint x="1669" y="762" as="targetPoint" />
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_49" value="&lt;b&gt;14.&lt;/b&gt; COMMIT" style="endArrow=block;endFill=1;endSize=7;html=1;strokeColor=#444444;strokeWidth=1.3;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1241" y="798" as="sourcePoint" />
+            <mxPoint x="1669" y="798" as="targetPoint" />
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_50" value="&lt;b&gt;alt&lt;/b&gt;" style="shape=umlFrame;whiteSpace=wrap;html=1;width=62;height=24;boundedLbl=1;verticalAlign=middle;align=center;fillColor=#F3DFC1;strokeColor=#C98A4B;strokeWidth=1.4;swimlaneFillColor=none;fontFamily=Helvetica;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="35" y="822" width="1700" height="273" as="geometry" />
+        </mxCell>
+        <mxCell id="v_51" value="&lt;b&gt;[enregistrement réussi]&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="103" y="824" width="1624" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="e_52" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#C98A4B;strokeWidth=1.3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="35" y="958" as="sourcePoint" />
+            <mxPoint x="1735" y="958" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_53" value="&lt;b&gt;[erreur d'enregistrement]&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="47" y="961" width="1676" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="e_54" value="&lt;b&gt;15.&lt;/b&gt; OK" style="dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=8;html=1;strokeColor=#444444;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1669" y="854" as="sourcePoint" />
+            <mxPoint x="1241" y="854" as="targetPoint" />
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_55" value="&lt;b&gt;16.&lt;/b&gt; fiche enregistrée" style="dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=8;html=1;strokeColor=#444444;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1229" y="878" as="sourcePoint" />
+            <mxPoint x="761" y="878" as="targetPoint" />
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_56" value="&lt;b&gt;17.&lt;/b&gt; FicheAppelDto" style="dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=8;html=1;strokeColor=#444444;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="749" y="902" as="sourcePoint" />
+            <mxPoint x="536" y="902" as="targetPoint" />
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_57" value="&lt;b&gt;18.&lt;/b&gt; FicheAppelDto" style="dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=8;html=1;strokeColor=#444444;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="524" y="924" as="sourcePoint" />
+            <mxPoint x="316" y="924" as="targetPoint" />
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_58" value="&lt;b&gt;19.&lt;/b&gt; confirmation et fiche de présence&lt;br&gt;(exportable en PDF / Excel)" style="dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=8;html=1;strokeColor=#444444;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="304" y="948" as="sourcePoint" />
+            <mxPoint x="101" y="948" as="targetPoint" />
+            <mxPoint x="0" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_59" value="&lt;b&gt;20.&lt;/b&gt; erreur (ROLLBACK)" style="dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=8;html=1;strokeColor=#444444;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1669" y="990" as="sourcePoint" />
+            <mxPoint x="1241" y="990" as="targetPoint" />
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_60" value="&lt;b&gt;21.&lt;/b&gt; PersistanceException" style="dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=8;html=1;strokeColor=#444444;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1229" y="1012" as="sourcePoint" />
+            <mxPoint x="761" y="1012" as="targetPoint" />
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_61" value="&lt;b&gt;22.&lt;/b&gt; échec" style="dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=8;html=1;strokeColor=#444444;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="749" y="1034" as="sourcePoint" />
+            <mxPoint x="536" y="1034" as="targetPoint" />
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_62" value="&lt;b&gt;23.&lt;/b&gt; exception" style="dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=8;html=1;strokeColor=#444444;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="524" y="1056" as="sourcePoint" />
+            <mxPoint x="316" y="1056" as="targetPoint" />
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_63" value="&lt;b&gt;24.&lt;/b&gt; afficher « L'appel n'a pas pu&lt;br&gt;être enregistré »" style="dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=8;html=1;strokeColor=#444444;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#222222;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="304" y="1082" as="sourcePoint" />
+            <mxPoint x="101" y="1082" as="targetPoint" />
+            <mxPoint x="0" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_64" value="&lt;b&gt;Snapshot historique immuable :&lt;/b&gt; La fiche conserve une copie figée des données au moment de l'appel : elle reste inchangée même si la classe ou les étudiants sont modifiés ou soft-deleted ensuite." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fillColor=#FFFDF5;strokeColor=#C98A4B;fontColor=#222222;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="740" y="1108" width="660" height="54" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

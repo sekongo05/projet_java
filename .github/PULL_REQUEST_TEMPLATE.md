@@ -12,5 +12,5 @@
 - [ ] `mvn -B test` passe sur PostgreSQL
 - [ ] Toutes les requêtes `SELECT` filtrent `is_deleted = FALSE`
 - [ ] Toutes les suppressions utilisent le soft delete (`UPDATE ... SET is_deleted = TRUE`)
-- [ ] Aucun SQL hors du package `repository/`
-- [ ] Aucun import JavaFX ni `@FXML` dans `controller/`, `service/`, `repository/`, `entity/`, `dto/`, `transformer/`
+- [ ] Aucun SQL hors des packages `*/repository/`
+- [ ] Aucun import JavaFX ni `@FXML` hors de `view/` et `util/` (`Alerts`, `SceneNavigator`)

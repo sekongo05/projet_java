@@ -1,6 +1,6 @@
 package ci.esatic.presentic.export;
 
-import ci.esatic.presentic.entity.FicheAppel;
+import ci.esatic.presentic.appel.entity.FicheAppel;
 
 import java.io.File;
 

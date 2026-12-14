@@ -18,5 +18,40 @@ services:
       timeout: 5s
       retries: 5
 
+  app:
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: presentic-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/presentic_db
+      DB_USER: presentic_user
+      DB_PASSWORD: presentic_pass
+      APP_EXPORT_DIR: /app/exports
+    ports:
+      - "6080:6080"
+    volumes:
+      - ./exports:/app/exports
+
+  verify:
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles:
+      - test
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/presentic_test
+      DB_USER: presentic_user
+      DB_PASSWORD: presentic_pass
+    command: ["mvn", "-B", "test-compile", "checkstyle:check", "test"]
+
 volumes:
   pg_presentic_data:
