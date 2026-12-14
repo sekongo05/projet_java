@@ -19,9 +19,20 @@ import ci.esatic.presentic.enseignant.service.EnseignantService;
 import ci.esatic.presentic.etudiant.service.EtudiantService;
 import ci.esatic.presentic.matiere.service.MatiereService;
 import ci.esatic.presentic.affectation.transformer.AffectationTransformer;
+import ci.esatic.presentic.appel.controller.AppelController;
+import ci.esatic.presentic.appel.controller.HistoriqueController;
+import ci.esatic.presentic.appel.repository.FicheAppelRepository;
+import ci.esatic.presentic.appel.repository.LignePresenceRepository;
+import ci.esatic.presentic.appel.service.AppelService;
+import ci.esatic.presentic.appel.transformer.FicheAppelTransformer;
+import ci.esatic.presentic.appel.transformer.LignePresenceTransformer;
 import ci.esatic.presentic.classe.transformer.ClasseTransformer;
 import ci.esatic.presentic.enseignant.transformer.EnseignantTransformer;
 import ci.esatic.presentic.etudiant.transformer.EtudiantTransformer;
+import ci.esatic.presentic.export.ExportService;
+import ci.esatic.presentic.export.ExportateurExcel;
+import ci.esatic.presentic.export.ExportateurFiche;
+import ci.esatic.presentic.export.ExportateurPDF;
 import ci.esatic.presentic.matiere.transformer.MatiereTransformer;
 import ci.esatic.presentic.auth.transformer.UtilisateurTransformer;
 
@@ -39,6 +50,8 @@ public class AppContext {
     private final EnseignantRepository enseignantRepository;
     private final EtudiantRepository etudiantRepository;
     private final AffectationRepository affectationRepository;
+    private final LignePresenceRepository lignePresenceRepository;
+    private final FicheAppelRepository ficheAppelRepository;
 
     private final AuthService authService;
     private final ClasseService classeService;
@@ -46,6 +59,8 @@ public class AppContext {
     private final EnseignantService enseignantService;
     private final EtudiantService etudiantService;
     private final AffectationService affectationService;
+    private final AppelService appelService;
+    private final ExportService exportService;
 
     private final LoginController loginController;
     private final ClasseController classeController;
@@ -53,6 +68,8 @@ public class AppContext {
     private final EnseignantController enseignantController;
     private final EtudiantController etudiantController;
     private final AffectationController affectationController;
+    private final AppelController appelController;
+    private final HistoriqueController historiqueController;
 
     public AppContext() {
         this(new AppConfig());
@@ -70,6 +87,8 @@ public class AppContext {
         this.enseignantRepository = new EnseignantRepository(database);
         this.etudiantRepository = new EtudiantRepository(database);
         this.affectationRepository = new AffectationRepository(database);
+        this.lignePresenceRepository = new LignePresenceRepository(database);
+        this.ficheAppelRepository = new FicheAppelRepository(database, lignePresenceRepository);
 
         // Transformers
         UtilisateurTransformer utilisateurTransformer = new UtilisateurTransformer();
@@ -78,6 +97,12 @@ public class AppContext {
         EnseignantTransformer enseignantTransformer = new EnseignantTransformer();
         EtudiantTransformer etudiantTransformer = new EtudiantTransformer();
         AffectationTransformer affectationTransformer = new AffectationTransformer();
+        LignePresenceTransformer lignePresenceTransformer = new LignePresenceTransformer();
+        FicheAppelTransformer ficheAppelTransformer = new FicheAppelTransformer(lignePresenceTransformer);
+
+        // Exportateurs
+        ExportateurFiche exportateurPdf = new ExportateurPDF(appConfig);
+        ExportateurFiche exportateurExcel = new ExportateurExcel(appConfig);
 
         // Services
         this.authService = new AuthService(utilisateurRepository, utilisateurTransformer);
@@ -97,6 +122,19 @@ public class AppContext {
                 matiereTransformer,
                 enseignantTransformer
         );
+        this.appelService = new AppelService(
+                affectationRepository,
+                etudiantRepository,
+                ficheAppelRepository,
+                affectationTransformer,
+                ficheAppelTransformer
+        );
+        this.exportService = new ExportService(
+                ficheAppelRepository,
+                exportateurPdf,
+                exportateurExcel,
+                appConfig
+        );
 
         // Controllers
         this.loginController = new LoginController(authService);
@@ -105,6 +143,8 @@ public class AppContext {
         this.enseignantController = new EnseignantController(enseignantService);
         this.etudiantController = new EtudiantController(etudiantService, classeService);
         this.affectationController = new AffectationController(affectationService);
+        this.appelController = new AppelController(appelService);
+        this.historiqueController = new HistoriqueController(appelService, exportService);
     }
 
     public AppConfig getAppConfig() {
@@ -189,5 +229,13 @@ public class AppContext {
 
     public AffectationController getAffectationController() {
         return affectationController;
+    }
+
+    public AppelController getAppelController() {
+        return appelController;
+    }
+
+    public HistoriqueController getHistoriqueController() {
+        return historiqueController;
     }
 }

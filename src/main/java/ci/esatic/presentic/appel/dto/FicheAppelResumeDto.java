@@ -1,7 +1,87 @@
 package ci.esatic.presentic.appel.dto;
 
+import java.time.LocalDateTime;
+
 /**
- * TODO [COLLABORATEUR] DTO résumé pour le tableau d'historique des appels.
+ * DTO résumé pour le tableau d'historique des appels.
  */
 public class FicheAppelResumeDto {
+    private Integer id;
+    private LocalDateTime dateHeure;
+    private String enseignantNomComplet;
+    private String classeLibelle;
+    private String matiereLibelle;
+    private int nombrePresents;
+    private int nombreAbsents;
+
+    public FicheAppelResumeDto() {
+    }
+
+    public FicheAppelResumeDto(Integer id, LocalDateTime dateHeure, String enseignantNomComplet,
+                               String classeLibelle, String matiereLibelle,
+                               int nombrePresents, int nombreAbsents) {
+        this.id = id;
+        this.dateHeure = dateHeure;
+        this.enseignantNomComplet = enseignantNomComplet;
+        this.classeLibelle = classeLibelle;
+        this.matiereLibelle = matiereLibelle;
+        this.nombrePresents = nombrePresents;
+        this.nombreAbsents = nombreAbsents;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public LocalDateTime getDateHeure() {
+        return dateHeure;
+    }
+
+    public void setDateHeure(LocalDateTime dateHeure) {
+        this.dateHeure = dateHeure;
+    }
+
+    public String getEnseignantNomComplet() {
+        return enseignantNomComplet;
+    }
+
+    public void setEnseignantNomComplet(String enseignantNomComplet) {
+        this.enseignantNomComplet = enseignantNomComplet;
+    }
+
+    public String getClasseLibelle() {
+        return classeLibelle;
+    }
+
+    public void setClasseLibelle(String classeLibelle) {
+        this.classeLibelle = classeLibelle;
+    }
+
+    public String getMatiereLibelle() {
+        return matiereLibelle;
+    }
+
+    public void setMatiereLibelle(String matiereLibelle) {
+        this.matiereLibelle = matiereLibelle;
+    }
+
+    public int getNombrePresents() {
+        return nombrePresents;
+    }
+
+    public void setNombrePresents(int nombrePresents) {
+        this.nombrePresents = nombrePresents;
+    }
+
+    public int getNombreAbsents() {
+        return nombreAbsents;
+    }
+
+    public void setNombreAbsents(int nombreAbsents) {
+        this.nombreAbsents = nombreAbsents;
+    }
 }

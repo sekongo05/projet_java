@@ -103,8 +103,7 @@ public class EnseignantView extends BorderPane {
     private VBox creerFormulaire() {
         VBox form = new VBox(8);
         form.setPrefWidth(310);
-        form.setPadding(new Insets(16));
-        form.setStyle("-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #DCE3EC;");
+        form.getStyleClass().add("surface-card");
 
         Label lblForm = new Label("Détails de l'enseignant");
         lblForm.setStyle("-fx-font-weight: bold; -fx-font-size: 14px;");
