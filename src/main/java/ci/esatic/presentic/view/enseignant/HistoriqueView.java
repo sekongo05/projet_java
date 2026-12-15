@@ -78,6 +78,11 @@ public class HistoriqueView extends BorderPane {
         TableColumn<FicheAppelResumeDto, String> colDate = new TableColumn<>("Date / Heure");
         colDate.setCellValueFactory(d -> new SimpleStringProperty(FORMATTER.format(d.getValue().getDateHeure())));
 
+        TableColumn<FicheAppelResumeDto, String> colCreneau = new TableColumn<>("Séance");
+        colCreneau.setCellValueFactory(d -> new SimpleStringProperty(
+                d.getValue().getCreneauHoraire() == null ? "—" : d.getValue().getCreneauHoraire()
+        ));
+
         TableColumn<FicheAppelResumeDto, String> colClasse = new TableColumn<>("Classe");
         colClasse.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getClasseLibelle()));
 
@@ -94,7 +99,7 @@ public class HistoriqueView extends BorderPane {
                 String.valueOf(d.getValue().getNombreAbsents())
         ));
 
-        table.getColumns().addAll(colDate, colClasse, colMatiere, colPresents, colAbsents);
+        table.getColumns().addAll(colDate, colCreneau, colClasse, colMatiere, colPresents, colAbsents);
         table.setItems(filteredData);
         table.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {

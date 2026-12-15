@@ -30,6 +30,7 @@ public class FicheAppelTransformer {
                 entity.getEnseignantNomComplet(),
                 entity.getClasseLibelle(),
                 entity.getMatiereLibelle(),
+                entity.getCreneauHoraire(),
                 entity.getNombrePresents(),
                 entity.getNombreAbsents(),
                 lignes
@@ -46,6 +47,7 @@ public class FicheAppelTransformer {
                 entity.getEnseignantNomComplet(),
                 entity.getClasseLibelle(),
                 entity.getMatiereLibelle(),
+                entity.getCreneauHoraire(),
                 entity.getNombrePresents(),
                 entity.getNombreAbsents()
         );

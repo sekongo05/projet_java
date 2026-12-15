@@ -29,6 +29,7 @@ public class MainApp extends Application {
 
         try {
             appContext.getDatabase().initialiserSchema();
+            appContext.getParametreService().chargerEtAppliquerDepuisBase();
             appContext.getDataInitializer().initialiserSiVide();
         } catch (RuntimeException ex) {
             Alerts.erreur(

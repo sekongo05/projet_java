@@ -40,6 +40,7 @@ public class AppelView extends BorderPane {
     private final Consumer<FicheAppelDto> onAppelEnregistre;
 
     private final ComboBox<AffectationDto> affectationCombo = new ComboBox<>();
+    private final ComboBox<String> creneauCombo = new ComboBox<>();
     private final ObservableList<LigneAppelDto> etudiants = FXCollections.observableArrayList();
     private final TableView<LigneAppelDto> table = new TableView<>();
     private final Label resumeLabel = new Label("Sélectionnez une classe et une matière pour charger la liste.");
@@ -71,6 +72,13 @@ public class AppelView extends BorderPane {
                     .ifPresent(affectationCombo::setValue);
         }
 
+        creneauCombo.setPromptText("Créneau de la séance...");
+        creneauCombo.setPrefWidth(190);
+        creneauCombo.getItems().setAll(appelController.listerCreneaux());
+        if (!creneauCombo.getItems().isEmpty()) {
+            creneauCombo.getSelectionModel().selectFirst();
+        }
+
         Button btnToutCocher = new Button("Tout cocher");
         btnToutCocher.getStyleClass().add(Styles.BUTTON_OUTLINED);
         btnToutCocher.setOnAction(e -> toutCocher(true));
@@ -79,7 +87,7 @@ public class AppelView extends BorderPane {
         btnToutDecocher.getStyleClass().add(Styles.BUTTON_OUTLINED);
         btnToutDecocher.setOnAction(e -> toutCocher(false));
 
-        HBox toolbar = new HBox(10, affectationCombo, btnToutCocher, btnToutDecocher);
+        HBox toolbar = new HBox(10, affectationCombo, creneauCombo, btnToutCocher, btnToutDecocher);
         toolbar.setAlignment(Pos.CENTER_LEFT);
 
         resumeLabel.setStyle("-fx-text-fill: #5C6B7A;");
@@ -182,6 +190,8 @@ public class AppelView extends BorderPane {
         int nbPresents = idsPresents.size();
         int nbAbsents = etudiants.size() - nbPresents;
 
+        String creneau = creneauCombo.getValue();
+        String creneauAffichage = (creneau == null || creneau.isBlank()) ? "—" : creneau;
         String avertissement = nbPresents == 0
                 ? "\n\nAttention : aucun étudiant n'est coché comme présent."
                 : "";
@@ -189,6 +199,7 @@ public class AppelView extends BorderPane {
                 "Confirmation d'enregistrement",
                 "Enregistrer la fiche d'appel ?",
                 "Cours : " + affectation.getClasseCode() + " — " + affectation.getMatiereLibelle()
+                        + "\nSéance : " + creneauAffichage
                         + "\nEffectif : " + etudiants.size() + " étudiant(s)"
                         + "\nPrésents cochés : " + nbPresents
                         + "\nAbsents : " + nbAbsents
@@ -199,14 +210,16 @@ public class AppelView extends BorderPane {
         }
 
         try {
-            FicheAppelDto fiche = appelController.validerAppel(affectation.getId(), idsPresents);
+            FicheAppelDto fiche = appelController.validerAppel(affectation.getId(), idsPresents, creneau);
             int total = fiche.getNombrePresents() + fiche.getNombreAbsents();
             String taux = total == 0 ? "—" : String.format("%.1f %%", (fiche.getNombrePresents() * 100.0) / total);
             String date = fiche.getDateHeure() != null ? fiche.getDateHeure().format(DATE_FORMATTER) : "";
+            String seance = fiche.getCreneauHoraire() == null ? "—" : fiche.getCreneauHoraire();
             Alerts.info(
                     "Appel enregistré",
                     "Fiche d'appel #" + fiche.getId() + " enregistrée avec succès",
                     "Cours : " + fiche.getClasseLibelle() + " — " + fiche.getMatiereLibelle()
+                            + "\nSéance : " + seance
                             + "\nDate : " + date
                             + "\nPrésents : " + fiche.getNombrePresents()
                             + "  |  Absents : " + fiche.getNombreAbsents()

@@ -30,8 +30,8 @@ public class FicheAppelRepository {
     public FicheAppel enregistrer(FicheAppel fiche) {
         String sql = "INSERT INTO fiche_appel "
                 + "(date_heure, id_enseignant, id_classe, id_matiere, "
-                + "enseignant_nom_complet, classe_libelle, matiere_libelle) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id";
+                + "enseignant_nom_complet, classe_libelle, matiere_libelle, creneau_horaire) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id";
         try (Connection connection = database.getConnection()) {
             connection.setAutoCommit(false);
             try (PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -50,6 +50,7 @@ public class FicheAppelRepository {
                 statement.setString(5, fiche.getEnseignantNomComplet());
                 statement.setString(6, fiche.getClasseLibelle());
                 statement.setString(7, fiche.getMatiereLibelle());
+                statement.setString(8, fiche.getCreneauHoraire());
 
                 try (ResultSet rs = statement.executeQuery()) {
                     if (rs.next()) {
@@ -72,7 +73,7 @@ public class FicheAppelRepository {
 
     public Optional<FicheAppel> trouverParId(Integer id) {
         String sql = "SELECT id, date_heure, id_enseignant, id_classe, id_matiere, "
-                + "enseignant_nom_complet, classe_libelle, matiere_libelle, is_deleted "
+                + "enseignant_nom_complet, classe_libelle, matiere_libelle, creneau_horaire, is_deleted "
                 + "FROM fiche_appel WHERE id = ? AND is_deleted = FALSE";
         try (Connection connection = database.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -92,7 +93,7 @@ public class FicheAppelRepository {
 
     public List<FicheAppel> trouverParEnseignant(Integer idEnseignant) {
         String sql = "SELECT id, date_heure, id_enseignant, id_classe, id_matiere, "
-                + "enseignant_nom_complet, classe_libelle, matiere_libelle, is_deleted "
+                + "enseignant_nom_complet, classe_libelle, matiere_libelle, creneau_horaire, is_deleted "
                 + "FROM fiche_appel WHERE id_enseignant = ? AND is_deleted = FALSE "
                 + "ORDER BY date_heure DESC, id DESC";
         return executerListe(sql, idEnseignant);
@@ -100,7 +101,7 @@ public class FicheAppelRepository {
 
     public List<FicheAppel> trouverToutes() {
         String sql = "SELECT id, date_heure, id_enseignant, id_classe, id_matiere, "
-                + "enseignant_nom_complet, classe_libelle, matiere_libelle, is_deleted "
+                + "enseignant_nom_complet, classe_libelle, matiere_libelle, creneau_horaire, is_deleted "
                 + "FROM fiche_appel WHERE is_deleted = FALSE "
                 + "ORDER BY date_heure DESC, id DESC";
         return executerListe(sql, null);
@@ -149,6 +150,7 @@ public class FicheAppelRepository {
                 rs.getString("enseignant_nom_complet"),
                 rs.getString("classe_libelle"),
                 rs.getString("matiere_libelle"),
+                rs.getString("creneau_horaire"),
                 rs.getBoolean("is_deleted")
         );
     }

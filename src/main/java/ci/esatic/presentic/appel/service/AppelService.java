@@ -70,6 +70,13 @@ public class AppelService {
     public FicheAppelDto enregistrerAppel(Integer idAffectation,
                                           List<Integer> idsPresents,
                                           UtilisateurDto enseignantConnecte) {
+        return enregistrerAppel(idAffectation, idsPresents, null, enseignantConnecte);
+    }
+
+    public FicheAppelDto enregistrerAppel(Integer idAffectation,
+                                          List<Integer> idsPresents,
+                                          String creneauHoraire,
+                                          UtilisateurDto enseignantConnecte) {
         Affectation affectation = verifierAcces(idAffectation, enseignantConnecte);
         List<Etudiant> etudiants = etudiantRepository.trouverParClasse(affectation.getClasse().getId());
         if (etudiants.isEmpty()) {
@@ -77,6 +84,7 @@ public class AppelService {
         }
 
         Set<Integer> presents = idsPresents == null ? Set.of() : new HashSet<>(idsPresents);
+        String creneau = creneauHoraire == null || creneauHoraire.isBlank() ? null : creneauHoraire.trim();
 
         FicheAppel fiche = new FicheAppel(
                 null,
@@ -87,6 +95,7 @@ public class AppelService {
                 affectation.getEnseignant().getNomComplet(),
                 affectation.getClasse().getLibelle(),
                 affectation.getMatiere().getLibelle(),
+                creneau,
                 false
         );
 

@@ -4,6 +4,7 @@ import ci.esatic.presentic.auth.controller.LoginController;
 import ci.esatic.presentic.auth.dto.UtilisateurDto;
 import ci.esatic.presentic.config.AppConfig;
 import ci.esatic.presentic.exception.MetierException;
+import ci.esatic.presentic.util.Images;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -11,6 +12,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.control.skin.TextFieldSkin;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -19,8 +21,11 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.SVGPath;
+import javafx.scene.shape.StrokeLineCap;
+import javafx.scene.shape.StrokeLineJoin;
 
-import java.io.InputStream;
 import java.util.function.Consumer;
 
 /**
@@ -67,28 +72,28 @@ public class LoginView extends StackPane {
         panel.setMinWidth(310);
         panel.setAlignment(Pos.TOP_LEFT);
 
-        InputStream logoStream = appConfig.getEcoleLogo() == null || appConfig.getEcoleLogo().isBlank()
-                ? null
-                : getClass().getResourceAsStream(appConfig.getEcoleLogo());
-        if (logoStream != null) {
-            ImageView logoView = new ImageView(new Image(logoStream));
-            logoView.setFitHeight(52);
-            logoView.setPreserveRatio(true);
-            StackPane logoFrame = new StackPane(logoView);
-            logoFrame.getStyleClass().add("login-logo-frame");
-            logoFrame.setMaxWidth(Region.USE_PREF_SIZE);
-            panel.getChildren().add(logoFrame);
-        }
-
-        Label pill = new Label(appConfig.getEcoleSigle() + " • GESTION DES PRÉSENCES");
-        pill.getStyleClass().add("login-brand-pill");
-
         Label appTitle = new Label(appConfig.getAppNom());
         appTitle.getStyleClass().add("login-brand-title");
 
-        Label schoolSubtitle = new Label(appConfig.getEcoleNom());
-        schoolSubtitle.getStyleClass().add("login-brand-subtitle");
-        schoolSubtitle.setWrapText(true);
+        HBox appBrandRow = new HBox(12);
+        appBrandRow.setAlignment(Pos.CENTER_LEFT);
+        Image appLogo = Images.chargerImage(appConfig.getAppLogo());
+        if (appLogo != null) {
+            ImageView appLogoView = new ImageView(appLogo);
+            appLogoView.setFitHeight(44);
+            appLogoView.setPreserveRatio(true);
+            appLogoView.setSmooth(true);
+            StackPane logoBadge = new StackPane(appLogoView);
+            logoBadge.setStyle(
+                    "-fx-border-color: rgba(255, 255, 255, 0.25); "
+                            + "-fx-border-width: 1.5; "
+                            + "-fx-border-radius: 11; "
+                            + "-fx-background-radius: 11; "
+                            + "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.28), 8, 0, 0, 2);"
+            );
+            appBrandRow.getChildren().add(logoBadge);
+        }
+        appBrandRow.getChildren().add(appTitle);
 
         VBox features = new VBox(10);
         features.setPadding(new Insets(12, 0, 0, 0));
@@ -101,10 +106,11 @@ public class LoginView extends StackPane {
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
 
-        Label footer = new Label("Plateforme académique");
+        String slogan = appConfig.getEcoleSlogan();
+        Label footer = new Label(slogan == null || slogan.isBlank() ? "Plateforme académique" : slogan);
         footer.getStyleClass().add("login-brand-footer");
 
-        panel.getChildren().addAll(pill, appTitle, schoolSubtitle, features, spacer, footer);
+        panel.getChildren().addAll(appBrandRow, features, spacer, footer);
         return panel;
     }
 
@@ -203,7 +209,11 @@ public class LoginView extends StackPane {
         StackPane inputStack = new StackPane(passwordField, visiblePasswordField);
         HBox.setHgrow(inputStack, Priority.ALWAYS);
 
-        Button toggleBtn = new Button("Afficher");
+        SVGPath eyeIcon = creerIconeOeil(false);
+        Button toggleBtn = new Button();
+        toggleBtn.setGraphic(eyeIcon);
+        toggleBtn.setTooltip(new Tooltip("Afficher le mot de passe"));
+        toggleBtn.setAccessibleText("Afficher le mot de passe");
         toggleBtn.getStyleClass().add("login-toggle-btn");
         toggleBtn.setFocusTraversable(false);
         toggleBtn.setOnAction(e -> {
@@ -212,7 +222,8 @@ public class LoginView extends StackPane {
             visiblePasswordField.setManaged(montrer);
             passwordField.setVisible(!montrer);
             passwordField.setManaged(!montrer);
-            toggleBtn.setText(montrer ? "Masquer" : "Afficher");
+            toggleBtn.setGraphic(creerIconeOeil(montrer));
+            toggleBtn.getTooltip().setText(montrer ? "Masquer le mot de passe" : "Afficher le mot de passe");
             if (montrer) {
                 visiblePasswordField.requestFocus();
                 visiblePasswordField.positionCaret(visiblePasswordField.getText().length());
@@ -241,6 +252,23 @@ public class LoginView extends StackPane {
         visiblePasswordField.focusedProperty().addListener((obs, oldVal, newVal) -> syncFocus.run());
 
         return box;
+    }
+
+    private SVGPath creerIconeOeil(boolean masque) {
+        SVGPath icon = new SVGPath();
+        icon.setContent(masque
+                ? "M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94 "
+                + "M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19 "
+                + "m-6.72-1.07a3 3 0 1 1-4.24-4.24 M1 1l22 22"
+                : "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6z");
+        icon.setFill(Color.TRANSPARENT);
+        icon.setStroke(Color.web("#64748B"));
+        icon.setStrokeWidth(1.8);
+        icon.setStrokeLineCap(StrokeLineCap.ROUND);
+        icon.setStrokeLineJoin(StrokeLineJoin.ROUND);
+        icon.setScaleX(0.75);
+        icon.setScaleY(0.75);
+        return icon;
     }
 
     private void tenterConnexion() {

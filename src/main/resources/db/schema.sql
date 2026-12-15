@@ -76,8 +76,12 @@ CREATE TABLE IF NOT EXISTS fiche_appel (
     enseignant_nom_complet VARCHAR(200) NOT NULL,
     classe_libelle         VARCHAR(150) NOT NULL,
     matiere_libelle        VARCHAR(150) NOT NULL,
+    creneau_horaire        VARCHAR(60),
     is_deleted             BOOLEAN      NOT NULL DEFAULT FALSE
 );
+
+ALTER TABLE fiche_appel
+    ADD COLUMN IF NOT EXISTS creneau_horaire VARCHAR(60);
 
 CREATE TABLE IF NOT EXISTS ligne_presence (
     id             SERIAL PRIMARY KEY,
@@ -87,4 +91,9 @@ CREATE TABLE IF NOT EXISTS ligne_presence (
     prenom         VARCHAR(100) NOT NULL,
     statut         VARCHAR(20)  NOT NULL CHECK (statut IN ('PRESENT', 'ABSENT')),
     is_deleted     BOOLEAN      NOT NULL DEFAULT FALSE
+);
+
+CREATE TABLE IF NOT EXISTS parametre (
+    cle    VARCHAR(100) PRIMARY KEY,
+    valeur TEXT         NOT NULL
 );

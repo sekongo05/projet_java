@@ -18,6 +18,7 @@ public class FicheAppel {
     private String enseignantNomComplet;
     private String classeLibelle;
     private String matiereLibelle;
+    private String creneauHoraire;
     private boolean isDeleted;
     private List<LignePresence> lignes = new ArrayList<>();
 
@@ -27,6 +28,13 @@ public class FicheAppel {
     public FicheAppel(Integer id, LocalDateTime dateHeure, Integer idEnseignant,
                       Integer idClasse, Integer idMatiere, String enseignantNomComplet,
                       String classeLibelle, String matiereLibelle, boolean isDeleted) {
+        this(id, dateHeure, idEnseignant, idClasse, idMatiere,
+                enseignantNomComplet, classeLibelle, matiereLibelle, null, isDeleted);
+    }
+
+    public FicheAppel(Integer id, LocalDateTime dateHeure, Integer idEnseignant,
+                      Integer idClasse, Integer idMatiere, String enseignantNomComplet,
+                      String classeLibelle, String matiereLibelle, String creneauHoraire, boolean isDeleted) {
         this.id = id;
         this.dateHeure = dateHeure;
         this.idEnseignant = idEnseignant;
@@ -35,6 +43,7 @@ public class FicheAppel {
         this.enseignantNomComplet = enseignantNomComplet;
         this.classeLibelle = classeLibelle;
         this.matiereLibelle = matiereLibelle;
+        this.creneauHoraire = creneauHoraire;
         this.isDeleted = isDeleted;
     }
 
@@ -126,6 +135,14 @@ public class FicheAppel {
 
     public void setMatiereLibelle(String matiereLibelle) {
         this.matiereLibelle = matiereLibelle;
+    }
+
+    public String getCreneauHoraire() {
+        return creneauHoraire;
+    }
+
+    public void setCreneauHoraire(String creneauHoraire) {
+        this.creneauHoraire = creneauHoraire;
     }
 
     public boolean isDeleted() {

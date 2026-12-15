@@ -74,9 +74,11 @@ public class FicheDetailView extends BorderPane {
         metaCard.setStyle(
                 "-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #DCE3EC;"
         );
+        String seance = fiche.getCreneauHoraire() == null ? "—" : fiche.getCreneauHoraire();
         metaCard.getChildren().addAll(
                 new Label("Classe : " + fiche.getClasseLibelle()),
                 new Label("Matière : " + fiche.getMatiereLibelle()),
+                new Label("Séance : " + seance),
                 new Label("Date : " + FORMATTER.format(fiche.getDateHeure())),
                 new Label("Présents : " + fiche.getNombrePresents() + "  |  Absents : " + fiche.getNombreAbsents())
         );

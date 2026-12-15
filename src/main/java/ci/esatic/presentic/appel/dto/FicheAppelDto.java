@@ -13,6 +13,7 @@ public class FicheAppelDto {
     private String enseignantNomComplet;
     private String classeLibelle;
     private String matiereLibelle;
+    private String creneauHoraire;
     private int nombrePresents;
     private int nombreAbsents;
     private List<LignePresenceDto> lignes = new ArrayList<>();
@@ -24,11 +25,20 @@ public class FicheAppelDto {
                          String classeLibelle, String matiereLibelle,
                          int nombrePresents, int nombreAbsents,
                          List<LignePresenceDto> lignes) {
+        this(id, dateHeure, enseignantNomComplet, classeLibelle, matiereLibelle,
+                null, nombrePresents, nombreAbsents, lignes);
+    }
+
+    public FicheAppelDto(Integer id, LocalDateTime dateHeure, String enseignantNomComplet,
+                         String classeLibelle, String matiereLibelle, String creneauHoraire,
+                         int nombrePresents, int nombreAbsents,
+                         List<LignePresenceDto> lignes) {
         this.id = id;
         this.dateHeure = dateHeure;
         this.enseignantNomComplet = enseignantNomComplet;
         this.classeLibelle = classeLibelle;
         this.matiereLibelle = matiereLibelle;
+        this.creneauHoraire = creneauHoraire;
         this.nombrePresents = nombrePresents;
         this.nombreAbsents = nombreAbsents;
         this.lignes = lignes == null ? new ArrayList<>() : new ArrayList<>(lignes);
@@ -72,6 +82,14 @@ public class FicheAppelDto {
 
     public void setMatiereLibelle(String matiereLibelle) {
         this.matiereLibelle = matiereLibelle;
+    }
+
+    public String getCreneauHoraire() {
+        return creneauHoraire;
+    }
+
+    public void setCreneauHoraire(String creneauHoraire) {
+        this.creneauHoraire = creneauHoraire;
     }
 
     public int getNombrePresents() {

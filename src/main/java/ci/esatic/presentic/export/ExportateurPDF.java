@@ -5,6 +5,7 @@ import ci.esatic.presentic.appel.entity.LignePresence;
 import ci.esatic.presentic.config.AppConfig;
 import ci.esatic.presentic.enums.StatutPresence;
 import ci.esatic.presentic.exception.MetierException;
+import ci.esatic.presentic.util.Images;
 import com.lowagie.text.Document;
 import com.lowagie.text.DocumentException;
 import com.lowagie.text.Element;
@@ -22,7 +23,6 @@ import java.awt.Color;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.time.format.DateTimeFormatter;
 
 /**
@@ -68,26 +68,36 @@ public class ExportateurPDF implements ExportateurFiche {
     }
 
     private void ajouterEntete(Document document) throws DocumentException, IOException {
+        Font fontEcole = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 13, BLEU_ESATIC);
+        Font fontSlogan = FontFactory.getFont(FontFactory.HELVETICA, 9.5f, Color.GRAY);
+        Font fontTitre = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 16, Color.DARK_GRAY);
+
         String logoPath = appConfig.getEcoleLogo();
-        if (logoPath != null && !logoPath.isBlank()) {
-            try (InputStream stream = getClass().getResourceAsStream(logoPath)) {
-                if (stream != null) {
-                    Image logo = Image.getInstance(stream.readAllBytes());
-                    logo.scaleToFit(70, 50);
-                    logo.setAlignment(Element.ALIGN_LEFT);
-                    document.add(logo);
-                }
-            }
+        byte[] logoBytes = Images.chargerOctets(logoPath);
+        if (logoBytes != null) {
+            Image logo = Image.getInstance(logoBytes);
+            logo.scaleToFit(90, 50);
+            logo.setAlignment(Element.ALIGN_LEFT);
+            logo.setSpacingAfter(4);
+            document.add(logo);
         }
 
-        Font fontEcole = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 14, BLEU_ESATIC);
-        Font fontTitre = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 17, Color.DARK_GRAY);
-
         Paragraph pEcole = new Paragraph(appConfig.getEcoleNom(), fontEcole);
-        pEcole.setSpacingAfter(4);
+        pEcole.setAlignment(Element.ALIGN_LEFT);
+        pEcole.setSpacingAfter(2);
         document.add(pEcole);
 
-        Paragraph pTitre = new Paragraph(appConfig.getAppNom() + " — Fiche de Présence", fontTitre);
+        String slogan = appConfig.getEcoleSlogan();
+        if (slogan != null && !slogan.isBlank()) {
+            Paragraph pSlogan = new Paragraph(slogan, fontSlogan);
+            pSlogan.setAlignment(Element.ALIGN_LEFT);
+            pSlogan.setSpacingAfter(8);
+            document.add(pSlogan);
+        }
+
+        Paragraph pTitre = new Paragraph("FICHE DE PRÉSENCE", fontTitre);
+        pTitre.setAlignment(Element.ALIGN_CENTER);
+        pTitre.setSpacingBefore(6);
         pTitre.setSpacingAfter(14);
         document.add(pTitre);
     }
@@ -102,6 +112,9 @@ public class ExportateurPDF implements ExportateurFiche {
         infoTable.setWidths(new float[]{1.2f, 3.8f});
 
         ajouterLigneInfo(infoTable, "Date et heure :", FORMATTER.format(fiche.getDateHeure()), labelFont, valFont);
+        if (fiche.getCreneauHoraire() != null && !fiche.getCreneauHoraire().isBlank()) {
+            ajouterLigneInfo(infoTable, "Séance :", fiche.getCreneauHoraire(), labelFont, valFont);
+        }
         ajouterLigneInfo(infoTable, "Classe :", fiche.getClasseLibelle(), labelFont, valFont);
         ajouterLigneInfo(infoTable, "Matière :", fiche.getMatiereLibelle(), labelFont, valFont);
         ajouterLigneInfo(infoTable, "Enseignant :", fiche.getEnseignantNomComplet(), labelFont, valFont);

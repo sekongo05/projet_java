@@ -11,6 +11,7 @@ public class FicheAppelResumeDto {
     private String enseignantNomComplet;
     private String classeLibelle;
     private String matiereLibelle;
+    private String creneauHoraire;
     private int nombrePresents;
     private int nombreAbsents;
 
@@ -20,11 +21,19 @@ public class FicheAppelResumeDto {
     public FicheAppelResumeDto(Integer id, LocalDateTime dateHeure, String enseignantNomComplet,
                                String classeLibelle, String matiereLibelle,
                                int nombrePresents, int nombreAbsents) {
+        this(id, dateHeure, enseignantNomComplet, classeLibelle, matiereLibelle,
+                null, nombrePresents, nombreAbsents);
+    }
+
+    public FicheAppelResumeDto(Integer id, LocalDateTime dateHeure, String enseignantNomComplet,
+                               String classeLibelle, String matiereLibelle, String creneauHoraire,
+                               int nombrePresents, int nombreAbsents) {
         this.id = id;
         this.dateHeure = dateHeure;
         this.enseignantNomComplet = enseignantNomComplet;
         this.classeLibelle = classeLibelle;
         this.matiereLibelle = matiereLibelle;
+        this.creneauHoraire = creneauHoraire;
         this.nombrePresents = nombrePresents;
         this.nombreAbsents = nombreAbsents;
     }
@@ -67,6 +76,14 @@ public class FicheAppelResumeDto {
 
     public void setMatiereLibelle(String matiereLibelle) {
         this.matiereLibelle = matiereLibelle;
+    }
+
+    public String getCreneauHoraire() {
+        return creneauHoraire;
+    }
+
+    public void setCreneauHoraire(String creneauHoraire) {
+        this.creneauHoraire = creneauHoraire;
     }
 
     public int getNombrePresents() {

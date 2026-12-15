@@ -35,6 +35,9 @@ import ci.esatic.presentic.export.ExportateurFiche;
 import ci.esatic.presentic.export.ExportateurPDF;
 import ci.esatic.presentic.matiere.transformer.MatiereTransformer;
 import ci.esatic.presentic.auth.transformer.UtilisateurTransformer;
+import ci.esatic.presentic.parametre.controller.ParametreController;
+import ci.esatic.presentic.parametre.repository.ParametreRepository;
+import ci.esatic.presentic.parametre.service.ParametreService;
 
 /**
  * Conteneur d'injection de dépendances manuel : instancie et câble toutes les couches.
@@ -52,6 +55,7 @@ public class AppContext {
     private final AffectationRepository affectationRepository;
     private final LignePresenceRepository lignePresenceRepository;
     private final FicheAppelRepository ficheAppelRepository;
+    private final ParametreRepository parametreRepository;
 
     private final AuthService authService;
     private final ClasseService classeService;
@@ -61,6 +65,7 @@ public class AppContext {
     private final AffectationService affectationService;
     private final AppelService appelService;
     private final ExportService exportService;
+    private final ParametreService parametreService;
 
     private final LoginController loginController;
     private final ClasseController classeController;
@@ -70,6 +75,7 @@ public class AppContext {
     private final AffectationController affectationController;
     private final AppelController appelController;
     private final HistoriqueController historiqueController;
+    private final ParametreController parametreController;
 
     public AppContext() {
         this(new AppConfig());
@@ -88,6 +94,7 @@ public class AppContext {
         this.affectationRepository = new AffectationRepository(database);
         this.lignePresenceRepository = new LignePresenceRepository(database);
         this.ficheAppelRepository = new FicheAppelRepository(database, lignePresenceRepository);
+        this.parametreRepository = new ParametreRepository(database);
 
         UtilisateurTransformer utilisateurTransformer = new UtilisateurTransformer();
         ClasseTransformer classeTransformer = new ClasseTransformer();
@@ -131,6 +138,7 @@ public class AppContext {
                 exportateurExcel,
                 appConfig
         );
+        this.parametreService = new ParametreService(parametreRepository, appConfig);
 
         this.loginController = new LoginController(authService);
         this.classeController = new ClasseController(classeService);
@@ -138,8 +146,9 @@ public class AppContext {
         this.enseignantController = new EnseignantController(enseignantService);
         this.etudiantController = new EtudiantController(etudiantService, classeService);
         this.affectationController = new AffectationController(affectationService);
-        this.appelController = new AppelController(appelService);
+        this.appelController = new AppelController(appelService, appConfig);
         this.historiqueController = new HistoriqueController(appelService, exportService);
+        this.parametreController = new ParametreController(parametreService);
     }
 
     public AppConfig getAppConfig() {
@@ -232,5 +241,13 @@ public class AppContext {
 
     public HistoriqueController getHistoriqueController() {
         return historiqueController;
+    }
+
+    public ParametreService getParametreService() {
+        return parametreService;
+    }
+
+    public ParametreController getParametreController() {
+        return parametreController;
     }
 }

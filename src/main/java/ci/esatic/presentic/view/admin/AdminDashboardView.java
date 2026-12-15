@@ -32,6 +32,7 @@ public class AdminDashboardView extends BorderPane {
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     private final AppContext appContext;
+    private final Runnable onDeconnexion;
     private final List<Button> navButtons = new ArrayList<>();
     private Button activeButton;
     private Button btnClasses;
@@ -42,13 +43,18 @@ public class AdminDashboardView extends BorderPane {
 
     public AdminDashboardView(AppContext appContext, Runnable onDeconnexion) {
         this.appContext = appContext;
+        this.onDeconnexion = onDeconnexion;
 
-        setTop(new HeaderView(appContext.getAppConfig(), onDeconnexion));
+        rafraichirHeader();
         setLeft(creerSidebar());
         if (!navButtons.isEmpty()) {
             activerBouton(navButtons.get(0));
         }
         afficherSynthese();
+    }
+
+    private void rafraichirHeader() {
+        setTop(new HeaderView(appContext.getAppConfig(), onDeconnexion));
     }
 
     private VBox creerSidebar() {
@@ -70,6 +76,8 @@ public class AdminDashboardView extends BorderPane {
                 () -> setCenter(new EtudiantView(appContext.getEtudiantController())));
         btnAffectations = creerBoutonNav("Affectations",
                 () -> setCenter(new AffectationView(appContext.getAffectationController())));
+        Button btnParametrage = creerBoutonNav("Paramétrage",
+                () -> setCenter(new ParametreView(appContext.getParametreController(), this::rafraichirHeader)));
 
         sidebar.getChildren().addAll(
                 menuLabel,
@@ -78,7 +86,8 @@ public class AdminDashboardView extends BorderPane {
                 btnMatieres,
                 btnEnseignants,
                 btnEtudiants,
-                btnAffectations
+                btnAffectations,
+                btnParametrage
         );
         return sidebar;
     }
@@ -196,6 +205,11 @@ public class AdminDashboardView extends BorderPane {
                 d.getValue().getDateHeure() != null ? d.getValue().getDateHeure().format(DATE_FORMATTER) : ""
         ));
 
+        TableColumn<FicheAppelResumeDto, String> colCreneau = new TableColumn<>("Séance");
+        colCreneau.setCellValueFactory(d -> new SimpleStringProperty(
+                d.getValue().getCreneauHoraire() == null ? "—" : d.getValue().getCreneauHoraire()
+        ));
+
         TableColumn<FicheAppelResumeDto, String> colClasse = new TableColumn<>("Classe");
         colClasse.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getClasseLibelle()));
 
@@ -210,7 +224,7 @@ public class AdminDashboardView extends BorderPane {
                 d.getValue().getNombrePresents() + " P / " + d.getValue().getNombreAbsents() + " A"
         ));
 
-        table.getColumns().addAll(colDate, colClasse, colMatiere, colEnseignant, colStats);
+        table.getColumns().addAll(colDate, colCreneau, colClasse, colMatiere, colEnseignant, colStats);
         table.setItems(FXCollections.observableArrayList(fiches.stream().limit(8).toList()));
 
         card.getChildren().addAll(titre, table);

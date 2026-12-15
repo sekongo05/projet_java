@@ -4,7 +4,11 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 import java.util.Properties;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Configuration centralisée chargée depuis application.properties
@@ -14,6 +18,7 @@ public class AppConfig {
     private static final String DEFAULT_PROPERTIES = "/application.properties";
 
     private final Properties properties = new Properties();
+    private final Map<String, String> overrides = new ConcurrentHashMap<>();
 
     public AppConfig() {
         this(DEFAULT_PROPERTIES);
@@ -49,19 +54,64 @@ public class AppConfig {
     }
 
     public String getEcoleSigle() {
-        return getEnvOrProperty("APP_ECOLE_SIGLE", "app.ecole.sigle");
+        return getConfigurable("APP_ECOLE_SIGLE", "app.ecole.sigle");
     }
 
     public String getEcoleNom() {
-        return getEnvOrProperty("APP_ECOLE_NOM", "app.ecole.nom");
+        return getConfigurable("APP_ECOLE_NOM", "app.ecole.nom");
+    }
+
+    public String getEcoleSlogan() {
+        return getConfigurable("APP_ECOLE_SLOGAN", "app.ecole.slogan");
+    }
+
+    public String getAppLogo() {
+        return getEnvOrProperty("APP_LOGO", "app.logo");
     }
 
     public String getEcoleLogo() {
-        return getEnvOrProperty("APP_ECOLE_LOGO", "app.ecole.logo");
+        return getConfigurable("APP_ECOLE_LOGO", "app.ecole.logo");
     }
 
     public String getExportDir() {
-        return getEnvOrProperty("APP_EXPORT_DIR", "app.export.dir");
+        return getConfigurable("APP_EXPORT_DIR", "app.export.dir");
+    }
+
+    public String getSeancesCreneaux() {
+        return getConfigurable("APP_SEANCES_CRENEAUX", "app.seances.creneaux");
+    }
+
+    public List<String> getListeCreneaux() {
+        String brut = getSeancesCreneaux();
+        if (brut == null || brut.isBlank()) {
+            return List.of();
+        }
+        return Arrays.stream(brut.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .toList();
+    }
+
+    public void appliquerSurcharges(Map<String, String> nouvellesValeurs) {
+        if (nouvellesValeurs == null) {
+            return;
+        }
+        overrides.putAll(nouvellesValeurs);
+    }
+
+    public void reinitialiserSurcharges() {
+        overrides.clear();
+    }
+
+    public String getValeurParDefaut(String propertyKey) {
+        return properties.getProperty(propertyKey, "");
+    }
+
+    private String getConfigurable(String envKey, String propertyKey) {
+        if (overrides.containsKey(propertyKey)) {
+            return overrides.get(propertyKey);
+        }
+        return getEnvOrProperty(envKey, propertyKey);
     }
 
     private String getEnvOrProperty(String envKey, String propertyKey) {

@@ -4,11 +4,15 @@ import ci.esatic.presentic.appel.entity.FicheAppel;
 import ci.esatic.presentic.appel.entity.LignePresence;
 import ci.esatic.presentic.config.AppConfig;
 import ci.esatic.presentic.exception.MetierException;
+import ci.esatic.presentic.util.Images;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
+import org.apache.poi.ss.usermodel.ClientAnchor;
+import org.apache.poi.ss.usermodel.Drawing;
 import org.apache.poi.ss.usermodel.FillPatternType;
 import org.apache.poi.ss.usermodel.Font;
 import org.apache.poi.ss.usermodel.IndexedColors;
+import org.apache.poi.ss.usermodel.Picture;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
@@ -64,13 +68,12 @@ public class ExportateurExcel implements ExportateurFiche {
             CellStyle boldStyle = workbook.createCellStyle();
             boldStyle.setFont(boldFont);
 
-            int rowIdx = 0;
-            Row rTitre = sheet.createRow(rowIdx++);
-            Cell cTitre = rTitre.createCell(0);
-            cTitre.setCellValue(appConfig.getAppNom() + " — " + appConfig.getEcoleNom());
-            cTitre.setCellStyle(titleStyle);
+            int rowIdx = ajouterEntete(workbook, sheet, titleStyle, boldStyle);
 
             rowIdx = ajouterMeta(sheet, rowIdx, "Date et heure :", FORMATTER.format(fiche.getDateHeure()), boldStyle);
+            if (fiche.getCreneauHoraire() != null && !fiche.getCreneauHoraire().isBlank()) {
+                rowIdx = ajouterMeta(sheet, rowIdx, "Séance :", fiche.getCreneauHoraire(), boldStyle);
+            }
             rowIdx = ajouterMeta(sheet, rowIdx, "Classe :", fiche.getClasseLibelle(), boldStyle);
             rowIdx = ajouterMeta(sheet, rowIdx, "Matière :", fiche.getMatiereLibelle(), boldStyle);
             rowIdx = ajouterMeta(sheet, rowIdx, "Enseignant :", fiche.getEnseignantNomComplet(), boldStyle);
@@ -109,6 +112,49 @@ public class ExportateurExcel implements ExportateurFiche {
         } catch (IOException e) {
             throw new MetierException("Erreur lors de la génération du fichier Excel : " + e.getMessage());
         }
+    }
+
+    private int ajouterEntete(Workbook workbook, Sheet sheet, CellStyle titleStyle, CellStyle boldStyle)
+            throws IOException {
+        String logoPath = appConfig.getEcoleLogo();
+        byte[] logoBytes = Images.chargerOctets(logoPath);
+        int textCol = logoBytes != null ? 1 : 0;
+
+        Row rEcole = sheet.createRow(0);
+        rEcole.setHeightInPoints(24);
+        Cell cEcole = rEcole.createCell(textCol);
+        cEcole.setCellValue(appConfig.getEcoleNom());
+        cEcole.setCellStyle(boldStyle);
+
+        int rowIdx = 1;
+        String slogan = appConfig.getEcoleSlogan();
+        if (slogan != null && !slogan.isBlank()) {
+            Row rSlogan = sheet.createRow(rowIdx++);
+            rSlogan.setHeightInPoints(18);
+            rSlogan.createCell(textCol).setCellValue(slogan);
+        }
+
+        if (logoBytes != null) {
+            int pictureType = logoPath.toLowerCase().endsWith(".jpg") || logoPath.toLowerCase().endsWith(".jpeg")
+                    ? Workbook.PICTURE_TYPE_JPEG
+                    : Workbook.PICTURE_TYPE_PNG;
+            int pictureIdx = workbook.addPicture(logoBytes, pictureType);
+            Drawing<?> drawing = sheet.createDrawingPatriarch();
+            ClientAnchor anchor = workbook.getCreationHelper().createClientAnchor();
+            anchor.setAnchorType(ClientAnchor.AnchorType.MOVE_AND_RESIZE);
+            anchor.setCol1(0);
+            anchor.setRow1(0);
+            anchor.setCol2(1);
+            anchor.setRow2(Math.max(2, rowIdx));
+            drawing.createPicture(anchor, pictureIdx);
+        }
+
+        rowIdx++;
+        Row rTitre = sheet.createRow(rowIdx++);
+        Cell cTitre = rTitre.createCell(0);
+        cTitre.setCellValue("FICHE DE PRÉSENCE");
+        cTitre.setCellStyle(titleStyle);
+        return rowIdx;
     }
 
     private int ajouterMeta(Sheet sheet, int rowIdx, String label, String value, CellStyle boldStyle) {
