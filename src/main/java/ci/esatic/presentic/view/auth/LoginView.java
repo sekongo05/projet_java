@@ -11,6 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.control.skin.TextFieldSkin;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
@@ -100,7 +101,7 @@ public class LoginView extends StackPane {
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
 
-        Label footer = new Label("Plateforme académique • L3 DASI");
+        Label footer = new Label("Plateforme académique");
         footer.getStyleClass().add("login-brand-footer");
 
         panel.getChildren().addAll(pill, appTitle, schoolSubtitle, features, spacer, footer);
@@ -183,6 +184,12 @@ public class LoginView extends StackPane {
         passwordField.setPromptText("Saisissez votre mot de passe");
         passwordField.getStyleClass().add("login-password-inner");
         passwordField.setPrefHeight(40);
+        passwordField.setSkin(new TextFieldSkin(passwordField) {
+            @Override
+            protected String maskText(String txt) {
+                return "•".repeat(txt.length());
+            }
+        });
 
         visiblePasswordField.setPromptText("Saisissez votre mot de passe");
         visiblePasswordField.getStyleClass().add("login-password-inner");

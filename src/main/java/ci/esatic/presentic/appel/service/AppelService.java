@@ -12,6 +12,7 @@ import ci.esatic.presentic.appel.entity.LignePresence;
 import ci.esatic.presentic.appel.repository.FicheAppelRepository;
 import ci.esatic.presentic.appel.transformer.FicheAppelTransformer;
 import ci.esatic.presentic.auth.dto.UtilisateurDto;
+import ci.esatic.presentic.enums.Role;
 import ci.esatic.presentic.enums.StatutPresence;
 import ci.esatic.presentic.etudiant.entity.Etudiant;
 import ci.esatic.presentic.etudiant.repository.EtudiantRepository;
@@ -108,9 +109,12 @@ public class AppelService {
         return ficheAppelTransformer.toDto(saved);
     }
 
-    public List<FicheAppelResumeDto> listerHistorique(UtilisateurDto enseignantConnecte) {
-        verifierUtilisateur(enseignantConnecte);
-        return ficheAppelRepository.trouverParEnseignant(enseignantConnecte.getId()).stream()
+    public List<FicheAppelResumeDto> listerHistorique(UtilisateurDto utilisateurConnecte) {
+        verifierUtilisateur(utilisateurConnecte);
+        List<FicheAppel> fiches = utilisateurConnecte.getRole() == Role.ADMINISTRATEUR
+                ? ficheAppelRepository.trouverToutes()
+                : ficheAppelRepository.trouverParEnseignant(utilisateurConnecte.getId());
+        return fiches.stream()
                 .map(ficheAppelTransformer::toResumeDto)
                 .toList();
     }

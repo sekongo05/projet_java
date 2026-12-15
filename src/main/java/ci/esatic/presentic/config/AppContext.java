@@ -80,7 +80,6 @@ public class AppContext {
         this.database = new Database(appConfig);
         this.dataInitializer = new DataInitializer(database);
 
-        // Repositories
         this.utilisateurRepository = new UtilisateurRepository(database);
         this.classeRepository = new ClasseRepository(database);
         this.matiereRepository = new MatiereRepository(database);
@@ -90,7 +89,6 @@ public class AppContext {
         this.lignePresenceRepository = new LignePresenceRepository(database);
         this.ficheAppelRepository = new FicheAppelRepository(database, lignePresenceRepository);
 
-        // Transformers
         UtilisateurTransformer utilisateurTransformer = new UtilisateurTransformer();
         ClasseTransformer classeTransformer = new ClasseTransformer();
         MatiereTransformer matiereTransformer = new MatiereTransformer();
@@ -100,11 +98,9 @@ public class AppContext {
         LignePresenceTransformer lignePresenceTransformer = new LignePresenceTransformer();
         FicheAppelTransformer ficheAppelTransformer = new FicheAppelTransformer(lignePresenceTransformer);
 
-        // Exportateurs
         ExportateurFiche exportateurPdf = new ExportateurPDF(appConfig);
         ExportateurFiche exportateurExcel = new ExportateurExcel(appConfig);
 
-        // Services
         this.authService = new AuthService(utilisateurRepository, utilisateurTransformer);
         this.classeService = new ClasseService(classeRepository, classeTransformer);
         this.matiereService = new MatiereService(matiereRepository, matiereTransformer);
@@ -136,7 +132,6 @@ public class AppContext {
                 appConfig
         );
 
-        // Controllers
         this.loginController = new LoginController(authService);
         this.classeController = new ClasseController(classeService);
         this.matiereController = new MatiereController(matiereService);

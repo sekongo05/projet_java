@@ -5,21 +5,26 @@ import ci.esatic.presentic.affectation.controller.AffectationController;
 import ci.esatic.presentic.affectation.dto.AffectationDto;
 import ci.esatic.presentic.classe.dto.ClasseDto;
 import ci.esatic.presentic.enseignant.dto.EnseignantDto;
-import ci.esatic.presentic.matiere.dto.MatiereDto;
 import ci.esatic.presentic.exception.MetierException;
+import ci.esatic.presentic.matiere.dto.MatiereDto;
 import ci.esatic.presentic.util.Alerts;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Control;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 /**
@@ -32,35 +37,73 @@ public class AffectationView extends BorderPane {
 
     private final TableView<AffectationDto> table = new TableView<>();
     private final TextField searchField = new TextField();
+    private final Label countPill = new Label("0 affectation");
     private final ComboBox<ClasseDto> classeCombo = new ComboBox<>();
     private final ComboBox<MatiereDto> matiereCombo = new ComboBox<>();
     private final ComboBox<EnseignantDto> enseignantCombo = new ComboBox<>();
+    private final Button btnSupprimer = new Button("Retirer la sélection");
 
     public AffectationView(AffectationController controller) {
         this.controller = controller;
-        setPadding(new Insets(20));
+        setPadding(new Insets(22));
 
-        VBox topBox = new VBox(10);
-        Label titre = new Label("Affectations Enseignant / Matière / Classe");
-        titre.getStyleClass().add("school-title");
-        searchField.setPromptText("Filtrer par classe, matière ou enseignant...");
-        searchField.textProperty().addListener((obs, oldVal, newVal) -> appliquerFiltre(newVal));
-        topBox.getChildren().addAll(titre, searchField);
-        setTop(topBox);
+        setTop(creerEntete());
 
         configurerTable();
-        setCenter(table);
-        BorderPane.setMargin(table, new Insets(12, 16, 0, 0));
+        VBox tableCard = new VBox(table);
+        tableCard.getStyleClass().add("crud-table-card");
+        VBox.setVgrow(table, Priority.ALWAYS);
+        setCenter(tableCard);
+        BorderPane.setMargin(tableCard, new Insets(14, 16, 0, 0));
 
-        setRight(creerFormulaire());
-        BorderPane.setMargin(getRight(), new Insets(12, 0, 0, 0));
+        VBox form = creerFormulaire();
+        setRight(form);
+        BorderPane.setMargin(form, new Insets(14, 0, 0, 0));
 
         rafraichir();
     }
 
+    private VBox creerEntete() {
+        Label titre = new Label("Affectations de cours");
+        titre.getStyleClass().add("crud-title");
+
+        Label sousTitre = new Label("Attribuez chaque matière d'une classe à son enseignant référent.");
+        sousTitre.getStyleClass().add("crud-subtitle");
+
+        VBox titleGroup = new VBox(2, titre, sousTitre);
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        countPill.getStyleClass().add("count-pill");
+        HBox headerRow = new HBox(12, titleGroup, spacer, countPill);
+        headerRow.getStyleClass().add("crud-header");
+        headerRow.setAlignment(Pos.CENTER_LEFT);
+
+        searchField.setPromptText("Filtrer par classe, matière ou enseignant...");
+        searchField.getStyleClass().add("crud-input");
+        searchField.setPrefHeight(38);
+        searchField.textProperty().addListener((obs, oldVal, newVal) -> appliquerFiltre(newVal));
+        HBox.setHgrow(searchField, Priority.ALWAYS);
+
+        Button btnEffacer = new Button("Effacer");
+        btnEffacer.getStyleClass().add("crud-secondary-btn");
+        btnEffacer.setOnAction(e -> searchField.clear());
+
+        HBox toolbar = new HBox(10, searchField, btnEffacer);
+        toolbar.getStyleClass().add("crud-toolbar");
+        toolbar.setAlignment(Pos.CENTER_LEFT);
+
+        return new VBox(12, headerRow, toolbar);
+    }
+
     private void configurerTable() {
-        table.getStyleClass().addAll(Styles.STRIPED, Styles.BORDERED);
+        table.getStyleClass().addAll(Styles.STRIPED, "crud-table");
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        table.setFixedCellSize(38);
+
+        Label emptyLabel = new Label("Aucune affectation trouvée.");
+        emptyLabel.getStyleClass().add("crud-empty-label");
+        table.setPlaceholder(emptyLabel);
 
         TableColumn<AffectationDto, String> colClasse = new TableColumn<>("Classe");
         colClasse.setCellValueFactory(data -> new SimpleStringProperty(
@@ -79,49 +122,68 @@ public class AffectationView extends BorderPane {
 
         table.getColumns().addAll(colClasse, colMatiere, colEnseignant);
         table.setItems(filteredData);
+        table.getSelectionModel().selectedItemProperty().addListener((obs, oldSel, newSel) ->
+                btnSupprimer.setDisable(newSel == null)
+        );
     }
 
     private VBox creerFormulaire() {
-        VBox form = new VBox(10);
-        form.setPrefWidth(320);
-        form.getStyleClass().add("surface-card");
+        VBox form = new VBox(12);
+        form.setPrefWidth(340);
+        form.getStyleClass().add("crud-form-card");
 
         Label lblForm = new Label("Nouvelle affectation");
-        lblForm.setStyle("-fx-font-weight: bold; -fx-font-size: 14px;");
+        lblForm.getStyleClass().add("crud-form-title");
+        Label badge = new Label("Attribution");
+        badge.getStyleClass().add("mode-badge-create");
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        HBox formHeader = new HBox(8, lblForm, spacer, badge);
+        formHeader.setAlignment(Pos.CENTER_LEFT);
 
         classeCombo.setPromptText("Sélectionner une classe");
         classeCombo.setMaxWidth(Double.MAX_VALUE);
+        classeCombo.setPrefHeight(38);
 
         matiereCombo.setPromptText("Sélectionner une matière");
         matiereCombo.setMaxWidth(Double.MAX_VALUE);
+        matiereCombo.setPrefHeight(38);
 
         enseignantCombo.setPromptText("Sélectionner un enseignant");
         enseignantCombo.setMaxWidth(Double.MAX_VALUE);
+        enseignantCombo.setPrefHeight(38);
 
-        Label regle = new Label("Une matière ne peut être attribuée qu'à un seul enseignant actif par classe.");
+        Label regle = new Label("Règle : une matière ne peut être attribuée qu'à un seul enseignant actif par classe.");
         regle.setWrapText(true);
-        regle.setStyle("-fx-text-fill: #5C6B7A; -fx-font-size: 11px;");
+        regle.setMaxWidth(Double.MAX_VALUE);
+        regle.getStyleClass().add("crud-info-banner");
 
-        Button btnAffecter = new Button("Affecter");
-        btnAffecter.getStyleClass().add(Styles.ACCENT);
+        Button btnAffecter = new Button("Créer l'affectation");
+        btnAffecter.getStyleClass().add("crud-primary-btn");
         btnAffecter.setMaxWidth(Double.MAX_VALUE);
         btnAffecter.setOnAction(e -> affecter());
 
-        Button btnSupprimer = new Button("Retirer la sélection");
-        btnSupprimer.getStyleClass().add(Styles.DANGER);
+        btnSupprimer.getStyleClass().add("crud-danger-btn");
         btnSupprimer.setMaxWidth(Double.MAX_VALUE);
+        btnSupprimer.setDisable(true);
         btnSupprimer.setOnAction(e -> supprimer());
 
         form.getChildren().addAll(
-                lblForm,
-                new Label("Classe *"), classeCombo,
-                new Label("Matière *"), matiereCombo,
-                new Label("Enseignant *"), enseignantCombo,
+                formHeader,
+                creerChamp("Classe *", classeCombo),
+                creerChamp("Matière *", matiereCombo),
+                creerChamp("Enseignant *", enseignantCombo),
                 regle,
                 btnAffecter,
                 btnSupprimer
         );
         return form;
+    }
+
+    private VBox creerChamp(String libelle, Control champ) {
+        Label lbl = new Label(libelle);
+        lbl.getStyleClass().add("crud-field-label");
+        return new VBox(5, lbl, champ);
     }
 
     private void affecter() {
@@ -168,6 +230,7 @@ public class AffectationView extends BorderPane {
         matiereCombo.getItems().setAll(controller.listerMatieres());
         enseignantCombo.getItems().setAll(controller.listerEnseignantsActifs());
         masterData.setAll(controller.listerAffectations());
+        appliquerFiltre(searchField.getText());
     }
 
     private void appliquerFiltre(String filtre) {
@@ -178,5 +241,10 @@ public class AffectationView extends BorderPane {
                 || (a.getMatiereLibelle() != null && a.getMatiereLibelle().toLowerCase().contains(query))
                 || (a.getEnseignantNomComplet() != null
                 && a.getEnseignantNomComplet().toLowerCase().contains(query)));
+        int total = masterData.size();
+        int affiches = filteredData.size();
+        countPill.setText(query.isEmpty()
+                ? total + (total > 1 ? " affectations" : " affectation")
+                : affiches + " / " + total + " affectations");
     }
 }

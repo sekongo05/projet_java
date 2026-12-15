@@ -1,8 +1,8 @@
 package ci.esatic.presentic.view.admin;
 
 import atlantafx.base.theme.Styles;
-import ci.esatic.presentic.etudiant.controller.EtudiantController;
 import ci.esatic.presentic.classe.dto.ClasseDto;
+import ci.esatic.presentic.etudiant.controller.EtudiantController;
 import ci.esatic.presentic.etudiant.dto.EtudiantDto;
 import ci.esatic.presentic.exception.MetierException;
 import ci.esatic.presentic.util.Alerts;
@@ -11,8 +11,10 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Control;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -20,6 +22,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 import java.util.List;
@@ -35,52 +38,89 @@ public class EtudiantView extends BorderPane {
     private final TableView<EtudiantDto> table = new TableView<>();
     private final TextField searchField = new TextField();
     private final ComboBox<ClasseDto> filtreClasseCombo = new ComboBox<>();
+    private final Label countPill = new Label("0 étudiant");
+    private final Label modeBadge = new Label("Création");
     private final TextField matriculeField = new TextField();
     private final TextField nomField = new TextField();
     private final TextField prenomField = new TextField();
     private final ComboBox<ClasseDto> classeCombo = new ComboBox<>();
+    private final Button btnEnregistrer = new Button("Enregistrer");
+    private final Button btnSupprimer = new Button("Supprimer");
     private EtudiantDto selection;
 
     public EtudiantView(EtudiantController controller) {
         this.controller = controller;
-        setPadding(new Insets(20));
+        setPadding(new Insets(22));
 
-        VBox topBox = new VBox(10);
+        setTop(creerEntete());
+
+        configurerTable();
+        VBox tableCard = new VBox(table);
+        tableCard.getStyleClass().add("crud-table-card");
+        VBox.setVgrow(table, Priority.ALWAYS);
+        setCenter(tableCard);
+        BorderPane.setMargin(tableCard, new Insets(14, 16, 0, 0));
+
+        VBox form = creerFormulaire();
+        setRight(form);
+        BorderPane.setMargin(form, new Insets(14, 0, 0, 0));
+
+        rafraichir();
+        mettreAJourEtatMode();
+    }
+
+    private VBox creerEntete() {
         Label titre = new Label("Gestion des étudiants");
-        titre.getStyleClass().add("school-title");
+        titre.getStyleClass().add("crud-title");
+
+        Label sousTitre = new Label("Inscrivez les étudiants et rattachez-les à leur promotion.");
+        sousTitre.getStyleClass().add("crud-subtitle");
+
+        VBox titleGroup = new VBox(2, titre, sousTitre);
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        countPill.getStyleClass().add("count-pill");
+        HBox headerRow = new HBox(12, titleGroup, spacer, countPill);
+        headerRow.getStyleClass().add("crud-header");
+        headerRow.setAlignment(Pos.CENTER_LEFT);
 
         searchField.setPromptText("Rechercher par matricule, nom ou prénom...");
+        searchField.getStyleClass().add("crud-input");
+        searchField.setPrefHeight(38);
         searchField.textProperty().addListener((obs, oldVal, newVal) -> appliquerFiltre());
 
         filtreClasseCombo.setPromptText("Toutes les classes");
-        filtreClasseCombo.setPrefWidth(260);
+        filtreClasseCombo.setPrefWidth(230);
+        filtreClasseCombo.setPrefHeight(38);
         filtreClasseCombo.valueProperty().addListener((obs, oldVal, newVal) -> appliquerFiltre());
 
-        Button btnToutesClasses = new Button("Toutes");
-        btnToutesClasses.getStyleClass().add(Styles.BUTTON_OUTLINED);
-        btnToutesClasses.setOnAction(e -> filtreClasseCombo.setValue(null));
+        Button btnReinitialiserFiltre = new Button("Tout afficher");
+        btnReinitialiserFiltre.getStyleClass().add("crud-secondary-btn");
+        btnReinitialiserFiltre.setOnAction(e -> {
+            searchField.clear();
+            filtreClasseCombo.setValue(null);
+        });
 
-        HBox filterBar = new HBox(10, searchField, filtreClasseCombo, btnToutesClasses);
+        HBox filterBar = new HBox(10, searchField, filtreClasseCombo, btnReinitialiserFiltre);
+        filterBar.getStyleClass().add("crud-toolbar");
+        filterBar.setAlignment(Pos.CENTER_LEFT);
         HBox.setHgrow(searchField, Priority.ALWAYS);
 
-        topBox.getChildren().addAll(titre, filterBar);
-        setTop(topBox);
-
-        configurerTable();
-        setCenter(table);
-        BorderPane.setMargin(table, new Insets(12, 16, 0, 0));
-
-        setRight(creerFormulaire());
-        BorderPane.setMargin(getRight(), new Insets(12, 0, 0, 0));
-
-        rafraichir();
+        return new VBox(12, headerRow, filterBar);
     }
 
     private void configurerTable() {
-        table.getStyleClass().addAll(Styles.STRIPED, Styles.BORDERED);
+        table.getStyleClass().addAll(Styles.STRIPED, "crud-table");
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        table.setFixedCellSize(38);
+
+        Label emptyLabel = new Label("Aucun étudiant trouvé.");
+        emptyLabel.getStyleClass().add("crud-empty-label");
+        table.setPlaceholder(emptyLabel);
 
         TableColumn<EtudiantDto, String> colMat = new TableColumn<>("Matricule");
+        colMat.setMinWidth(130);
         colMat.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getMatricule()));
 
         TableColumn<EtudiantDto, String> colNom = new TableColumn<>("Nom");
@@ -109,35 +149,54 @@ public class EtudiantView extends BorderPane {
                         .findFirst()
                         .ifPresent(classeCombo::setValue);
             }
+            mettreAJourEtatMode();
         });
     }
 
     private VBox creerFormulaire() {
-        VBox form = new VBox(10);
-        form.setPrefWidth(310);
-        form.getStyleClass().add("surface-card");
+        VBox form = new VBox(12);
+        form.setPrefWidth(340);
+        form.getStyleClass().add("crud-form-card");
 
         Label lblForm = new Label("Détails de l'étudiant");
-        lblForm.setStyle("-fx-font-weight: bold; -fx-font-size: 14px;");
+        lblForm.getStyleClass().add("crud-form-title");
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        HBox formHeader = new HBox(8, lblForm, spacer, modeBadge);
+        formHeader.setAlignment(Pos.CENTER_LEFT);
 
         matriculeField.setPromptText("Ex. ETU-2026-001");
+        matriculeField.getStyleClass().add("crud-input");
+        matriculeField.setPrefHeight(38);
+
         nomField.setPromptText("Ex. DIALLO");
+        nomField.getStyleClass().add("crud-input");
+        nomField.setPrefHeight(38);
+
         prenomField.setPromptText("Ex. Aminata");
+        prenomField.getStyleClass().add("crud-input");
+        prenomField.setPrefHeight(38);
+
         classeCombo.setPromptText("Choisir une classe");
         classeCombo.setMaxWidth(Double.MAX_VALUE);
+        classeCombo.setPrefHeight(38);
 
-        Button btnEnregistrer = new Button("Enregistrer");
-        btnEnregistrer.getStyleClass().add(Styles.ACCENT);
+        VBox nomBox = creerChamp("Nom *", nomField);
+        VBox prenomBox = creerChamp("Prénom *", prenomField);
+        HBox.setHgrow(nomBox, Priority.ALWAYS);
+        HBox.setHgrow(prenomBox, Priority.ALWAYS);
+        HBox identiteRow = new HBox(10, nomBox, prenomBox);
+
+        btnEnregistrer.getStyleClass().add("crud-primary-btn");
         btnEnregistrer.setMaxWidth(Double.MAX_VALUE);
         btnEnregistrer.setOnAction(e -> enregistrer());
 
         Button btnNouveau = new Button("Nouveau");
-        btnNouveau.getStyleClass().add(Styles.BUTTON_OUTLINED);
+        btnNouveau.getStyleClass().add("crud-secondary-btn");
         btnNouveau.setMaxWidth(Double.MAX_VALUE);
         btnNouveau.setOnAction(e -> reinitialiserFormulaire());
 
-        Button btnSupprimer = new Button("Supprimer");
-        btnSupprimer.getStyleClass().add(Styles.DANGER);
+        btnSupprimer.getStyleClass().add("crud-danger-btn");
         btnSupprimer.setMaxWidth(Double.MAX_VALUE);
         btnSupprimer.setOnAction(e -> supprimer());
 
@@ -146,15 +205,35 @@ public class EtudiantView extends BorderPane {
         HBox.setHgrow(btnSupprimer, Priority.ALWAYS);
 
         form.getChildren().addAll(
-                lblForm,
-                new Label("Matricule *"), matriculeField,
-                new Label("Nom *"), nomField,
-                new Label("Prénom *"), prenomField,
-                new Label("Classe *"), classeCombo,
+                formHeader,
+                creerChamp("Matricule *", matriculeField),
+                identiteRow,
+                creerChamp("Classe *", classeCombo),
                 btnEnregistrer,
                 actionsSecondaires
         );
         return form;
+    }
+
+    private VBox creerChamp(String libelle, Control champ) {
+        Label lbl = new Label(libelle);
+        lbl.getStyleClass().add("crud-field-label");
+        return new VBox(5, lbl, champ);
+    }
+
+    private void mettreAJourEtatMode() {
+        modeBadge.getStyleClass().removeAll("mode-badge-create", "mode-badge-edit");
+        if (selection == null) {
+            modeBadge.setText("Création");
+            modeBadge.getStyleClass().add("mode-badge-create");
+            btnEnregistrer.setText("Inscrire l'étudiant");
+            btnSupprimer.setDisable(true);
+        } else {
+            modeBadge.setText("Modification");
+            modeBadge.getStyleClass().add("mode-badge-edit");
+            btnEnregistrer.setText("Mettre à jour");
+            btnSupprimer.setDisable(false);
+        }
     }
 
     private void enregistrer() {
@@ -211,6 +290,7 @@ public class EtudiantView extends BorderPane {
         nomField.clear();
         prenomField.clear();
         classeCombo.setValue(null);
+        mettreAJourEtatMode();
     }
 
     private void rafraichir() {
@@ -232,5 +312,11 @@ public class EtudiantView extends BorderPane {
                     || e.getPrenom().toLowerCase().contains(query);
             return matchClasse && matchTexte;
         });
+        int total = masterData.size();
+        int affiches = filteredData.size();
+        boolean estFiltre = !query.isEmpty() || classeFiltre != null;
+        countPill.setText(estFiltre
+                ? affiches + " / " + total + " étudiants"
+                : total + (total > 1 ? " étudiants" : " étudiant"));
     }
 }

@@ -129,7 +129,7 @@ public class FicheDetailView extends BorderPane {
     private void exporterPdf() {
         try {
             File fichier = historiqueController.exporterPdf(fiche.getId(), null);
-            Alerts.info("Export PDF réussi", "Fichier généré :\n" + fichier.getAbsolutePath());
+            afficherSuccesExport("PDF", fichier);
         } catch (RuntimeException ex) {
             Alerts.erreur("Erreur d'export PDF", ex.getMessage());
         }
@@ -138,9 +138,21 @@ public class FicheDetailView extends BorderPane {
     private void exporterExcel() {
         try {
             File fichier = historiqueController.exporterExcel(fiche.getId(), null);
-            Alerts.info("Export Excel réussi", "Fichier généré :\n" + fichier.getAbsolutePath());
+            afficherSuccesExport("Excel", fichier);
         } catch (RuntimeException ex) {
             Alerts.erreur("Erreur d'export Excel", ex.getMessage());
         }
+    }
+
+    private void afficherSuccesExport(String format, File fichier) {
+        String details = "Fiche #" + fiche.getId() + " — " + fiche.getClasseLibelle()
+                + " (" + fiche.getMatiereLibelle() + ")"
+                + "\nFichier : " + fichier.getName();
+        Alerts.infoFichier(
+                "Export " + format,
+                "Export " + format + " généré avec succès",
+                details,
+                fichier
+        );
     }
 }

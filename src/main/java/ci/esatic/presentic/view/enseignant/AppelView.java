@@ -25,13 +25,17 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
  * Écran JavaFX de prise d'appel avec cases à cocher (non cochées = absents par défaut).
  */
 public class AppelView extends BorderPane {
+    private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy à HH:mm");
+
     private final AppelController appelController;
     private final Consumer<FicheAppelDto> onAppelEnregistre;
 
@@ -41,6 +45,12 @@ public class AppelView extends BorderPane {
     private final Label resumeLabel = new Label("Sélectionnez une classe et une matière pour charger la liste.");
 
     public AppelView(AppelController appelController, Consumer<FicheAppelDto> onAppelEnregistre) {
+        this(appelController, onAppelEnregistre, null);
+    }
+
+    public AppelView(AppelController appelController,
+                     Consumer<FicheAppelDto> onAppelEnregistre,
+                     AffectationDto affectationInitiale) {
         this.appelController = appelController;
         this.onAppelEnregistre = onAppelEnregistre;
 
@@ -54,6 +64,12 @@ public class AppelView extends BorderPane {
         affectationCombo.setPrefWidth(420);
         affectationCombo.getItems().setAll(appelController.listerMesAffectations());
         affectationCombo.valueProperty().addListener((obs, oldVal, newVal) -> chargerEtudiants(newVal));
+        if (affectationInitiale != null) {
+            affectationCombo.getItems().stream()
+                    .filter(a -> Objects.equals(a.getId(), affectationInitiale.getId()))
+                    .findFirst()
+                    .ifPresent(affectationCombo::setValue);
+        }
 
         Button btnToutCocher = new Button("Tout cocher");
         btnToutCocher.getStyleClass().add(Styles.BUTTON_OUTLINED);
@@ -163,12 +179,39 @@ public class AppelView extends BorderPane {
                 .filter(LigneAppelDto::isPresent)
                 .map(LigneAppelDto::getIdEtudiant)
                 .toList();
+        int nbPresents = idsPresents.size();
+        int nbAbsents = etudiants.size() - nbPresents;
+
+        String avertissement = nbPresents == 0
+                ? "\n\nAttention : aucun étudiant n'est coché comme présent."
+                : "";
+        boolean confirme = Alerts.confirmer(
+                "Confirmation d'enregistrement",
+                "Enregistrer la fiche d'appel ?",
+                "Cours : " + affectation.getClasseCode() + " — " + affectation.getMatiereLibelle()
+                        + "\nEffectif : " + etudiants.size() + " étudiant(s)"
+                        + "\nPrésents cochés : " + nbPresents
+                        + "\nAbsents : " + nbAbsents
+                        + avertissement
+        );
+        if (!confirme) {
+            return;
+        }
+
         try {
             FicheAppelDto fiche = appelController.validerAppel(affectation.getId(), idsPresents);
-            Alerts.info("Appel enregistré",
-                    "La fiche #" + fiche.getId() + " a été enregistrée ("
-                            + fiche.getNombrePresents() + " présent(s), "
-                            + fiche.getNombreAbsents() + " absent(s)).");
+            int total = fiche.getNombrePresents() + fiche.getNombreAbsents();
+            String taux = total == 0 ? "—" : String.format("%.1f %%", (fiche.getNombrePresents() * 100.0) / total);
+            String date = fiche.getDateHeure() != null ? fiche.getDateHeure().format(DATE_FORMATTER) : "";
+            Alerts.info(
+                    "Appel enregistré",
+                    "Fiche d'appel #" + fiche.getId() + " enregistrée avec succès",
+                    "Cours : " + fiche.getClasseLibelle() + " — " + fiche.getMatiereLibelle()
+                            + "\nDate : " + date
+                            + "\nPrésents : " + fiche.getNombrePresents()
+                            + "  |  Absents : " + fiche.getNombreAbsents()
+                            + "\nTaux de présence : " + taux
+            );
             if (onAppelEnregistre != null) {
                 onAppelEnregistre.accept(fiche);
             }

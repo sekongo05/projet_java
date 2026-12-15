@@ -95,10 +95,24 @@ public class FicheAppelRepository {
                 + "enseignant_nom_complet, classe_libelle, matiere_libelle, is_deleted "
                 + "FROM fiche_appel WHERE id_enseignant = ? AND is_deleted = FALSE "
                 + "ORDER BY date_heure DESC, id DESC";
+        return executerListe(sql, idEnseignant);
+    }
+
+    public List<FicheAppel> trouverToutes() {
+        String sql = "SELECT id, date_heure, id_enseignant, id_classe, id_matiere, "
+                + "enseignant_nom_complet, classe_libelle, matiere_libelle, is_deleted "
+                + "FROM fiche_appel WHERE is_deleted = FALSE "
+                + "ORDER BY date_heure DESC, id DESC";
+        return executerListe(sql, null);
+    }
+
+    private List<FicheAppel> executerListe(String sql, Integer idEnseignant) {
         List<FicheAppel> fiches = new ArrayList<>();
         try (Connection connection = database.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, idEnseignant);
+            if (idEnseignant != null) {
+                statement.setInt(1, idEnseignant);
+            }
             try (ResultSet rs = statement.executeQuery()) {
                 while (rs.next()) {
                     FicheAppel fiche = mapFiche(rs);

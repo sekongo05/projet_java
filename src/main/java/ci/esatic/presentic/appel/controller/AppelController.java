@@ -8,9 +8,7 @@ import ci.esatic.presentic.util.Session;
 
 import java.util.List;
 
-/**
- * Contrôleur Java pur (zéro @FXML) pour la réalisation et la validation d'un appel.
- */
+
 public class AppelController {
     private final AppelService appelService;
 
